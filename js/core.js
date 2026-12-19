@@ -191,9 +191,10 @@
   };
 
   /* The squad as { name, photo, captain, seed }, captain always first.
-     A captain missing from the list is added at the top. seed is the squad
-     position, so every team uses the same set of cartoon avatars (each in
-     its own jersey colour) and a player's avatar stays the same everywhere. */
+     A captain missing from the list is added at the top. seed picks the
+     cartoon avatar (see Cup.avatarSeeds below): every team uses the same set,
+     each in its own jersey colour and scrambled order, and a player's avatar
+     stays the same everywhere. */
   Cup.players = function (team) {
     var list = (team && team.players) || [];
     var captain = team && team.captainName ? String(team.captainName).trim() : "";
@@ -217,9 +218,44 @@
     }
     if (at > 0) squad.unshift(squad.splice(at, 1)[0]);
     else if (at === -1 && captain) squad.unshift({ name: captain, photo: "", captain: true, seed: 0 });
-    // Seeds follow the order shown, so the captain always gets the first avatar.
-    squad.forEach(function (player, n) { player.seed = n; });
+    var seeds = Cup.avatarSeeds(team, squad.length);
+    squad.forEach(function (player, n) { player.seed = seeds[n]; });
     return squad;
+  };
+
+  /* Which cartoon avatar each squad position gets (owner's request, Dec 2026):
+     every team draws from the same set, but in its own scrambled order, and
+     no two captains share an avatar. The order comes from the team's name and
+     place in the list, so it is the same on every visit and on every page. */
+  function nameHash(text) {
+    var h = 2166136261;
+    for (var i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+    return h >>> 0;
+  }
+
+  function shuffled(count, seed) {
+    var order = [];
+    for (var i = 0; i < count; i++) order.push(i);
+    var a = seed >>> 0;
+    for (var j = count - 1; j > 0; j--) {
+      a = (a + 0x6d2b79f5) >>> 0; // mulberry32 step
+      var t = Math.imul(a ^ (a >>> 15), a | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      var k = Math.floor((((t ^ (t >>> 14)) >>> 0) / 4294967296) * (j + 1));
+      var swap = order[j]; order[j] = order[k]; order[k] = swap;
+    }
+    return order;
+  }
+
+  Cup.avatarSeeds = function (team, count) {
+    var order = shuffled(count, nameHash(String((team && team.teamName) || "")));
+    var index = Cup.teamIndex(team);
+    if (index < 0 || !count) return order;
+    // The captain (first in the squad) gets an avatar no other captain has,
+    // while there are at least as many avatars as teams.
+    var teams = (data.teams || []).length;
+    var first = shuffled(Math.max(count, teams), 2026)[index] % count;
+    return [first].concat(order.filter(function (seed) { return seed !== first; }));
   };
 
   /* Mix a "#rrggbb" colour towards white by "amount" (0 to 1). */

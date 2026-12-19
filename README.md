@@ -51,7 +51,7 @@ copy of the OISCT 2025 site and was then redesigned.
 | `data/tournament.js` | **All content**: tournament day facts, teams (zone, group, captain, colour, squad), schedule, standings, sponsors. |
 | `data/rules.js` | The wording of the Rules page. Not loaded now (see "Rules and Sponsors, off for now"). |
 | `js/core.js` | Shared helpers (`Cup.esc`, `Cup.badge`, `Cup.banner`, `Cup.players`, `Cup.playerPicture`, `Cup.findTeam`, `Cup.isTBA`, `Cup.link`, pop-up helpers, image fallbacks). The CricHeroes frame helpers (`Cup.embed`, `Cup.hasEmbed`, `Cup.cricheroesLink`) are still here but no page uses them now. |
-| `js/avatars.js` | `Cup.avatar(seed, colour)`: draws the cartoon cricketer as inline SVG, in the team's jersey colour. `seed` is the squad position, so every team shares the same set of avatars. |
+| `js/avatars.js` | `Cup.avatar(seed, colour)`: draws the cartoon cricketer as inline SVG, in the team's jersey colour. `seed` picks the avatar; `Cup.avatarSeeds` in `js/core.js` gives each team the same set in its own scrambled order. |
 | `js/schedule.js` | Schedule page: Past / Live / Upcoming tabs, search and group buttons, the rows by date, and nothing else; the fixture rows (`Cup.fixtures.list`, `Cup.fixtures.status`, also used by team pages) and the match pop-up. |
 | `js/home.js` | Home page: one full-screen stage around the crest (rings, countdown, date and venue) over the animated background; scrolling down shows About the tournament (with the motto) and BAPS Charities. Their wording is at the top of the file. No fixtures and no buttons to other pages (owner's request, Dec 2026). |
 | `js/ball.js` | The 3D cricket ball (`Cup.ball.mount`): one small WebGL shader, no library. Used by the loading screen. |
@@ -93,7 +93,9 @@ All of these are edits to `data/tournament.js` only.
   then. Use `"TBA"` for anything undecided. `status` is `"Upcoming"`
   (default), `"Live"` or `"Past"` and picks the tab the match sits under.
   `score1` / `score2` (e.g. `"142/6 (20)"`) and `result` show on Live and Past.
-  `cricheroes` is the match's share link from the CricHeroes app; Past rows
+  `cricheroes` is the match's full `https://cricheroes.com/...` address,
+  never the app's `chshare.link` share link (see "CricHeroes integration"
+  under Known gaps); Past rows
   link to its scorecard, Live rows to its live score. Within a tab, matches
   group under a heading per `matchDate`, and the date filter appears once that
   tab has more than one date. Past lists the latest result first. The page
@@ -119,8 +121,11 @@ All of these are edits to `data/tournament.js` only.
   the data but not shown.
 - **Player pictures**: a photo if set. Otherwise a cartoon cricketer whose
   jersey is the team's `jerseyColor` (the colour of its banner). Every team
-  uses the same set of avatars, given out by squad position, so the captain
-  always gets the first one (owner's request). No turbans (owner's request).
+  uses the same set of avatars, but in its own scrambled order, and no two
+  captains share one (owner's request, Dec 2026; before, every captain got
+  the same helmet avatar). `Cup.avatarSeeds` in `js/core.js` works the
+  order out from the team's name and place in the list, so it never changes
+  between visits. No turbans (owner's request).
   `cartoonAvatars: false` on a team shows a plain head-and-shoulders
   placeholder in its colour instead. A team with an empty `players` list
   still shows 11 placeholder cards on its page (the captain first, if
@@ -178,7 +183,8 @@ Asked for by the owner: **professional and modest**, not flashy.
   tabular figures.
 - Team cards: the team name in Zilla Slab, navy, with the zone under it; the
   card lifts a little on hover. Team pages put the facts (captain, zone,
-  group, squad) in a card, and end with the team's matches: no note under
+  group) in a card, with no squad count (owner's request, Dec 2026), and
+  end with the team's matches: no note under
   the players or the matches, and no previous / next team links (owner's
   request, Dec 2026). The footer on every page reads only "Pramukh Cup 2026,
   Toronto".
@@ -285,6 +291,16 @@ Asked for by the owner: **professional and modest**, not flashy.
     a frame shows an error, set it to `""` or ask CricHeroes for embed codes.
   - Single-match scorecards cannot be embedded; Past and Live rows link to
     them instead (each match's `cricheroes` link).
+  - Share links redirect phones away from the web page (checked 19 Dec
+    2026). The app's Share button gives `https://chshare.link/...` links.
+    Their page sends desktops to the cricheroes.com address it wraps, but
+    sends Android phones to the CricHeroes app or, without the app, the Play
+    Store, and iPhones to the App Store or a "Download app" page. The site
+    cannot unwrap them in the browser (chshare.link does not allow other
+    sites to read it), so the data must hold the full cricheroes.com
+    address, which opens the web page on any phone. Claude can resolve a
+    share link: the full address is in the page's `__NEXT_DATA__`
+    (`link_data.url`).
   - The frames never show inside the Claude artifact preview, which blocks
     frames from other sites. The site is not on a normal web host yet.
   - CricHeroes lists the tournament as 26 to 27 December 2026 with 10 teams;

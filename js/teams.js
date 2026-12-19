@@ -8,7 +8,8 @@
    with the zone in smaller letters. The whole card opens the team's page.
    Group buttons and a search narrow the list. Like every page, the title
    stands alone (no count under it).
-   Team page: big banner, facts, the player cards (cartoon avatar in the team
+   Team page: big banner, facts (captain, zone, group; no squad count,
+   owner's request, Dec 2026), the player cards (cartoon avatar in the team
    colour with the name under it, captain first), the team's matches. No
    notes under the players or the matches, and no previous / next team
    links at the foot (owner's request, Dec 2026).
@@ -53,11 +54,12 @@
   function shownSquad(team) {
     if ((team.players || []).length) return Cup.players(team);
     var captain = String(team.captainName || "").trim();
+    var seeds = Cup.avatarSeeds(team, SQUAD_SIZE);
     var list = [];
     for (var i = 0; i < SQUAD_SIZE; i++) {
-      list.push({ name: "Player " + (i + 1), photo: "", captain: false, seed: i });
+      list.push({ name: "Player " + (i + 1), photo: "", captain: false, seed: seeds[i] });
     }
-    if (captain) list[0] = { name: captain, photo: "", captain: true, seed: 0 };
+    if (captain) list[0] = { name: captain, photo: "", captain: true, seed: seeds[0] };
     return list;
   }
 
@@ -176,7 +178,6 @@
         "<div><dt>Captain</dt><dd>" + esc(team.captainName || "To be announced") + "</dd></div>" +
         "<div><dt>Zone</dt><dd>" + esc(team.zone || "To be announced") + "</dd></div>" +
         "<div><dt>Group</dt><dd>" + esc(team.group ? "Group " + team.group : "To be announced") + "</dd></div>" +
-        "<div><dt>Squad</dt><dd>" + Cup.plural(squad.length, "player") + "</dd></div>" +
       "</dl>" +
       '<section class="block team-players">' +
         '<div class="block__head"><h2>Players</h2><span class="quiet">Captain first</span></div>' +
