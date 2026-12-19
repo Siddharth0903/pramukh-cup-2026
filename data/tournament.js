@@ -176,9 +176,15 @@ window.CUP_DATA = {
      score1      - team1's score, e.g. "92/4 (10)". Shown on Live and Past.
      score2      - team2's score, the same way.
      result      - e.g. "Pragji Veers won by 12 runs". Shown on Past (and Live).
-     cricheroes  - the match's link from CricHeroes (in the app: open the
-                   match, Share, copy the link). Past matches link to their
-                   scorecard, live ones to the live score. Leave "" if none.
+     cricheroes  - the match's FULL cricheroes.com address, for example
+                   "https://cricheroes.com/scorecard/...". Past matches link
+                   to their scorecard, live ones to the live score. Leave ""
+                   if none. Do NOT paste the short chshare.link link that the
+                   app's Share button gives: on a phone it opens the
+                   CricHeroes app, or the Play Store / App Store when the app
+                   is not installed, instead of the scorecard. To get the full
+                   address, open the share link on a computer and copy it from
+                   the address bar, or give the share link to Claude.
 
      After each match: set status to "Past", fill in the two scores and the
      result, and paste the CricHeroes link. Then update STANDINGS below.

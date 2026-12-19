@@ -93,7 +93,9 @@ All of these are edits to `data/tournament.js` only.
   then. Use `"TBA"` for anything undecided. `status` is `"Upcoming"`
   (default), `"Live"` or `"Past"` and picks the tab the match sits under.
   `score1` / `score2` (e.g. `"142/6 (20)"`) and `result` show on Live and Past.
-  `cricheroes` is the match's share link from the CricHeroes app; Past rows
+  `cricheroes` is the match's full `https://cricheroes.com/...` address,
+  never the app's `chshare.link` share link (see "CricHeroes integration"
+  under Known gaps); Past rows
   link to its scorecard, Live rows to its live score. Within a tab, matches
   group under a heading per `matchDate`, and the date filter appears once that
   tab has more than one date. Past lists the latest result first. The page
@@ -289,6 +291,16 @@ Asked for by the owner: **professional and modest**, not flashy.
     a frame shows an error, set it to `""` or ask CricHeroes for embed codes.
   - Single-match scorecards cannot be embedded; Past and Live rows link to
     them instead (each match's `cricheroes` link).
+  - Share links redirect phones away from the web page (checked 19 Dec
+    2026). The app's Share button gives `https://chshare.link/...` links.
+    Their page sends desktops to the cricheroes.com address it wraps, but
+    sends Android phones to the CricHeroes app or, without the app, the Play
+    Store, and iPhones to the App Store or a "Download app" page. The site
+    cannot unwrap them in the browser (chshare.link does not allow other
+    sites to read it), so the data must hold the full cricheroes.com
+    address, which opens the web page on any phone. Claude can resolve a
+    share link: the full address is in the page's `__NEXT_DATA__`
+    (`link_data.url`).
   - The frames never show inside the Claude artifact preview, which blocks
     frames from other sites. The site is not on a normal web host yet.
   - CricHeroes lists the tournament as 26 to 27 December 2026 with 10 teams;

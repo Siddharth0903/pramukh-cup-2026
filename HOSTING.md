@@ -6,7 +6,7 @@ https://codewvansh.github.io/pramukh-cup-2026/
 
 - **Where changes are made:** the site is built and edited as the Claude
   artifact "Pramukh Cup 2026" (see README.md, the handover notes). This
-  copy matches artifact version 1797700029-222c (19 Dec 2026). After the
+  copy matches artifact version 1797700401-df13 (19 Dec 2026). After the
   artifact changes, copy its files here again, as they are, and push to
   `main`; Pages updates within a minute or two.
 - **Files only in this repository:** `HOSTING.md` (this file), `.nojekyll`
