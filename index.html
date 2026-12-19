@@ -1,108 +1,105 @@
 <!DOCTYPE html>
+<!--
+  PRAMUKH CUP 2026 - read README.md in this site's files before changing anything.
+  This file is only the frame: top bar, bottom tab bar and the match pop-up.
+  Each page is drawn by its own file in js/, from the content in data/.
+-->
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CricHeroes frame test</title>
-<meta name="robots" content="noindex">
-<style>
-  :root { --ink: #13233b; --muted: #566277; --line: #d9dfe8; --navy: #04346c; --paper: #f4f6f9; --tint: #edf1f6; }
-  * { box-sizing: border-box; min-width: 0; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif; }
-  main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 48px; }
-  h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.1; color: var(--navy); }
-  h2 { margin: 0; font-size: 20px; line-height: 1.2; }
-  p { margin: 0 0 12px; overflow-wrap: anywhere; }
-  .lead { color: var(--muted); max-width: 70ch; }
-  section { margin-top: 28px; }
-  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 8px; }
-  .head a, a { color: var(--navy); font-weight: 600; }
-  .note { margin: 0 0 8px; color: var(--muted); font-size: 15px; }
-  iframe { display: block; width: 100%; height: 640px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
-  form { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
-  input { flex: 1 1 320px; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 16px; border: 1px solid #b7c1cf; border-radius: 8px; }
-  button { min-height: 44px; padding: 8px 18px; font: inherit; font-weight: 600; color: #fff; background: var(--navy); border: 0; border-radius: 8px; cursor: pointer; }
-  input:focus-visible, button:focus-visible { outline: 3px solid #7aa7e0; outline-offset: 2px; }
-  .error { color: #b3192b; font-weight: 600; }
-  .key { padding: 12px 16px; background: var(--tint); border-left: 3px solid var(--navy); border-radius: 0 8px 8px 0; }
-  code { overflow-wrap: anywhere; }
-</style>
-</head>
-<body>
-<main>
-  <h1>CricHeroes frame test</h1>
-  <p class="lead">Each box below asks CricHeroes to show one of its pages inside this page, the same way the Pramukh Cup site does. It works on a phone or a computer.</p>
-  <p class="key"><strong>How to read it:</strong> CricHeroes content in a box (match list, scores, points) means it works. A grey "refused to connect" message, a broken-page icon or a blank box means CricHeroes did not allow it. If box 1 fails too, CricHeroes is not letting other websites show its pages.</p>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Pramukh Cup 2026</title>
+    <meta name="claude:search" content="Pramukh Cup 2026 is the website for a one-day Toronto cricket tournament, with four pages. Visitors read the schedule under Past, Live and Upcoming tabs, browse ten team cards with cinematic name banners and open a team to see its player cards with cartoon cricketers in the team colour, and check a points table for each of the two groups. Light navy and red pages with frosted cards; a 3D cricket ball bounces while it loads, and the home page is a full-screen stage around the crest with a countdown, then About and BAPS Charities.">
+    <meta name="description" content="Pramukh Cup 2026, Toronto Cricket Tournament: schedule, teams and standings.">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:title" content="Pramukh Cup 2026">
+    <meta property="og:description" content="Toronto Cricket Tournament: schedule, teams and standings.">
+    <meta property="og:image" content="og-image.jpg">
+    <link rel="icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preload" href="fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/site.css">
+    <noscript><style>.loader { display: none; }</style></noscript>
+  </head>
 
-  <section>
-    <div class="head"><h2>Try a live tournament</h2></div>
-    <p class="note">In your browser, open any tournament that is live on CricHeroes (a share link from the app such as chshare.link/… opens it too), copy the address from the address bar, paste it here and press Show. It should look like <code>https://cricheroes.com/tournament/123456/name-of-tournament</code>.</p>
-    <form id="try">
-      <label for="link" style="position:absolute;left:-9999px">CricHeroes tournament address</label>
-      <input id="link" type="text" inputmode="url" spellcheck="false" placeholder="https://cricheroes.com/tournament/…" autocomplete="off">
-      <button type="submit">Show</button>
-    </form>
-    <p id="try-msg" class="note" aria-live="polite"></p>
-    <div id="try-box"></div>
-  </section>
+  <body>
+    <!-- Loading screen: the 3D ball bounces while the site loads (js/loader.js clears it). -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader__hop"><canvas class="loader__ball" width="208" height="208"></canvas></div>
+      <span class="loader__shadow"></span>
+      <span class="loader__bar"><span></span></span>
+    </div>
 
-  <div id="tests"></div>
-</main>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-<script>
-{
-  const tests = [
-    {
-      title: "1. USCL 2026, the demo in the site's Live tab",
-      note: "Another tournament whose own website already shows CricHeroes this way. If this box works, CricHeroes frames work.",
-      src: "https://iframe.cricheroes.com/tournament/2249254/somireddy-group-presents-uscl-2026/matches",
-    },
-    {
-      title: "2. Pramukh Cup 2026, match list (Past and Live tabs)",
-      note: "Your tournament. It has no matches yet, so an empty match list is still a pass.",
-      src: "https://iframe.cricheroes.com/tournament/2321093/Pramukh-Cup-2026--Outdoor-Cricket-Tournament/matches",
-    },
-    {
-      title: "3. Pramukh Cup 2026, points table (Standings page)",
-      note: "This address is a guess. If boxes 1 and 2 work and this one shows an error, the Standings page needs a different address from CricHeroes.",
-      src: "https://iframe.cricheroes.com/tournament/2321093/Pramukh-Cup-2026--Outdoor-Cricket-Tournament/point-table",
-    },
-  ];
+    <!-- ===================== Top bar ===================== -->
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="#home">
+          <img src="img/logo.png" alt="" width="819" height="779">
+          <span class="brand__name">Pramukh Cup</span>
+        </a>
 
-  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+        <!-- Desktop links. Phones use the tab bar at the bottom instead. -->
+        <nav class="nav" aria-label="Main">
+          <a href="#home" data-nav="home">Home</a>
+          <a href="#schedule" data-nav="schedule">Schedule</a>
+          <a href="#teams" data-nav="teams">Teams</a>
+          <a href="#standings" data-nav="standings">Standings</a>
+        </nav>
+      </div>
+    </header>
 
-  const frame = (src, title) =>
-    '<iframe src="' + esc(src) + '" title="' + esc(title) + '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    <!-- ===================== Page content (drawn by js/) ===================== -->
+    <main id="main" tabindex="-1">
+      <noscript><p class="notice">This site needs JavaScript switched on to show the schedule, teams and standings.</p></noscript>
+    </main>
 
-  const openLink = (src) =>
-    esc(src.replace(/^https:\/\/iframe\.cricheroes\.com\//, "https://cricheroes.com/"));
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <span>Pramukh Cup 2026, Toronto</span>
+      </div>
+    </footer>
 
-  document.getElementById("tests").innerHTML = tests
-    .map((t) =>
-      '<section><div class="head"><h2>' + esc(t.title) + '</h2><a href="' + openLink(t.src) + '" target="_blank" rel="noopener noreferrer">Open on CricHeroes</a></div>' +
-      '<p class="note">' + esc(t.note) + "</p>" + frame(t.src, t.title) + "</section>")
-    .join("");
+    <!-- ===================== Bottom tab bar (phones) ===================== -->
+    <nav class="tabbar" aria-label="Main">
+      <a href="#home" data-nav="home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.8 12 3.5l8.5 7.3V19a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5A1.5 1.5 0 0 1 3.5 19z"></path></svg>
+        Home
+      </a>
+      <a href="#schedule" data-nav="schedule">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>
+        Schedule
+      </a>
+      <a href="#teams" data-nav="teams">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"></circle><path d="M2.5 20c0-3.4 2.9-5.8 6.5-5.8s6.5 2.4 6.5 5.8"></path><circle cx="17.2" cy="9.3" r="2.6"></circle><path d="M17.5 14.3c2.4.4 4 2.2 4 4.7"></path></svg>
+        Teams
+      </a>
+      <a href="#standings" data-nav="standings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4.5M19 20v-5.5"></path></svg>
+        Standings
+      </a>
+    </nav>
 
-  const form = document.getElementById("try");
-  const input = document.getElementById("link");
-  const msg = document.getElementById("try-msg");
-  const box = document.getElementById("try-box");
+    <!-- ===================== Match details (filled by js/schedule.js) ===================== -->
+    <dialog class="modal" id="match-dialog" aria-labelledby="match-dialog-title">
+      <div class="modal__box" id="match-dialog-body"></div>
+    </dialog>
 
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const found = input.value.trim().match(/cricheroes\.com\/tournament(?:-embed\/\d+)?\/(\d+)\/([^\/?#\s]+)/i);
-    if (!found) {
-      msg.className = "note error";
-      msg.textContent = "That doesn't look like a CricHeroes tournament address. It needs /tournament/ followed by a number and a name.";
-      box.innerHTML = "";
-      return;
-    }
-    const src = "https://iframe.cricheroes.com/tournament/" + found[1] + "/" + found[2] + "/matches";
-    msg.className = "note";
-    msg.textContent = "Showing " + src;
-    box.innerHTML = frame(src, "Tournament you pasted");
-  });
-}
-</script>
-</body>
+    <!-- Content first, then helpers, then one file per page, then the router.
+         Rules and Sponsors are off the site for now (owner's request, Dec 2026);
+         their files stay in place, see README.md to bring them back. -->
+    <script src="data/tournament.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/avatars.js"></script>
+    <script src="js/schedule.js"></script>
+    <script src="js/ball.js"></script>
+    <script src="js/loader.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/teams.js"></script>
+    <script src="js/standings.js"></script>
+    <script src="js/app.js"></script>
+  </body>
 </html>
