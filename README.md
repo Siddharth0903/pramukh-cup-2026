@@ -51,7 +51,7 @@ copy of the OISCT 2025 site and was then redesigned.
 | `data/tournament.js` | **All content**: tournament day facts, teams (zone, group, captain, colour, squad), schedule, standings, sponsors. |
 | `data/rules.js` | The wording of the Rules page. Not loaded now (see "Rules and Sponsors, off for now"). |
 | `js/core.js` | Shared helpers (`Cup.esc`, `Cup.badge`, `Cup.banner`, `Cup.players`, `Cup.playerPicture`, `Cup.findTeam`, `Cup.isTBA`, `Cup.link`, pop-up helpers, image fallbacks). The CricHeroes frame helpers (`Cup.embed`, `Cup.hasEmbed`, `Cup.cricheroesLink`) are still here but no page uses them now. |
-| `js/avatars.js` | `Cup.avatar(seed, colour)`: draws the cartoon cricketer as inline SVG, in the team's jersey colour. `seed` is the squad position, so every team shares the same set of avatars. |
+| `js/avatars.js` | `Cup.avatar(seed, colour)`: draws the cartoon cricketer as inline SVG, in the team's jersey colour. `seed` picks the avatar; `Cup.avatarSeeds` in `js/core.js` gives each team the same set in its own scrambled order. |
 | `js/schedule.js` | Schedule page: Past / Live / Upcoming tabs, search and group buttons, the rows by date, and nothing else; the fixture rows (`Cup.fixtures.list`, `Cup.fixtures.status`, also used by team pages) and the match pop-up. |
 | `js/home.js` | Home page: one full-screen stage around the crest (rings, countdown, date and venue) over the animated background; scrolling down shows About the tournament (with the motto) and BAPS Charities. Their wording is at the top of the file. No fixtures and no buttons to other pages (owner's request, Dec 2026). |
 | `js/ball.js` | The 3D cricket ball (`Cup.ball.mount`): one small WebGL shader, no library. Used by the loading screen. |
@@ -119,8 +119,11 @@ All of these are edits to `data/tournament.js` only.
   the data but not shown.
 - **Player pictures**: a photo if set. Otherwise a cartoon cricketer whose
   jersey is the team's `jerseyColor` (the colour of its banner). Every team
-  uses the same set of avatars, given out by squad position, so the captain
-  always gets the first one (owner's request). No turbans (owner's request).
+  uses the same set of avatars, but in its own scrambled order, and no two
+  captains share one (owner's request, Dec 2026; before, every captain got
+  the same helmet avatar). `Cup.avatarSeeds` in `js/core.js` works the
+  order out from the team's name and place in the list, so it never changes
+  between visits. No turbans (owner's request).
   `cartoonAvatars: false` on a team shows a plain head-and-shoulders
   placeholder in its colour instead. A team with an empty `players` list
   still shows 11 placeholder cards on its page (the captain first, if

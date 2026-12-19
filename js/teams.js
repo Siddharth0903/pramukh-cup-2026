@@ -54,11 +54,12 @@
   function shownSquad(team) {
     if ((team.players || []).length) return Cup.players(team);
     var captain = String(team.captainName || "").trim();
+    var seeds = Cup.avatarSeeds(team, SQUAD_SIZE);
     var list = [];
     for (var i = 0; i < SQUAD_SIZE; i++) {
-      list.push({ name: "Player " + (i + 1), photo: "", captain: false, seed: i });
+      list.push({ name: "Player " + (i + 1), photo: "", captain: false, seed: seeds[i] });
     }
-    if (captain) list[0] = { name: captain, photo: "", captain: true, seed: 0 };
+    if (captain) list[0] = { name: captain, photo: "", captain: true, seed: seeds[0] };
     return list;
   }
 
