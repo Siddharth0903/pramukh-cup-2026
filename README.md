@@ -178,7 +178,8 @@ Asked for by the owner: **professional and modest**, not flashy.
   tabular figures.
 - Team cards: the team name in Zilla Slab, navy, with the zone under it; the
   card lifts a little on hover. Team pages put the facts (captain, zone,
-  group, squad) in a card, and end with the team's matches: no note under
+  group) in a card, with no squad count (owner's request, Dec 2026), and
+  end with the team's matches: no note under
   the players or the matches, and no previous / next team links (owner's
   request, Dec 2026). The footer on every page reads only "Pramukh Cup 2026,
   Toronto".
