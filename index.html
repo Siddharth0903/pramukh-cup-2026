@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CricHeroes frame test</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --ink: #13233b; --muted: #566277; --line: #d9dfe8; --navy: #04346c; --paper: #f4f6f9; --tint: #edf1f6; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif; }
+  main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.1; color: var(--navy); }
+  h2 { margin: 0; font-size: 20px; line-height: 1.2; }
+  p { margin: 0 0 12px; overflow-wrap: anywhere; }
+  .lead { color: var(--muted); max-width: 70ch; }
+  section { margin-top: 28px; }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 8px; }
+  .head a, a { color: var(--navy); font-weight: 600; }
+  .note { margin: 0 0 8px; color: var(--muted); font-size: 15px; }
+  iframe { display: block; width: 100%; height: 640px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+  form { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  input { flex: 1 1 320px; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 16px; border: 1px solid #b7c1cf; border-radius: 8px; }
+  button { min-height: 44px; padding: 8px 18px; font: inherit; font-weight: 600; color: #fff; background: var(--navy); border: 0; border-radius: 8px; cursor: pointer; }
+  input:focus-visible, button:focus-visible { outline: 3px solid #7aa7e0; outline-offset: 2px; }
+  .error { color: #b3192b; font-weight: 600; }
+  .key { padding: 12px 16px; background: var(--tint); border-left: 3px solid var(--navy); border-radius: 0 8px 8px 0; }
+  code { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <h1>CricHeroes frame test</h1>
+  <p class="lead">Each box below asks CricHeroes to show one of its pages inside this page, the same way the Pramukh Cup site does. It works on a phone or a computer.</p>
+  <p class="key"><strong>How to read it:</strong> CricHeroes content in a box (match list, scores, points) means it works. A grey "refused to connect" message, a broken-page icon or a blank box means CricHeroes did not allow it. If box 1 fails too, CricHeroes is not letting other websites show its pages.</p>
+
+  <section>
+    <div class="head"><h2>Try a live tournament</h2></div>
+    <p class="note">In your browser, open any tournament that is live on CricHeroes (a share link from the app such as chshare.link/… opens it too), copy the address from the address bar, paste it here and press Show. It should look like <code>https://cricheroes.com/tournament/123456/name-of-tournament</code>.</p>
+    <form id="try">
+      <label for="link" style="position:absolute;left:-9999px">CricHeroes tournament address</label>
+      <input id="link" type="text" inputmode="url" spellcheck="false" placeholder="https://cricheroes.com/tournament/…" autocomplete="off">
+      <button type="submit">Show</button>
+    </form>
+    <p id="try-msg" class="note" aria-live="polite"></p>
+    <div id="try-box"></div>
+  </section>
+
+  <div id="tests"></div>
+</main>
+
+<script>
+{
+  const tests = [
+    {
+      title: "1. USCL 2026, the demo in the site's Live tab",
+      note: "Another tournament whose own website already shows CricHeroes this way. If this box works, CricHeroes frames work.",
+      src: "https://iframe.cricheroes.com/tournament/2249254/somireddy-group-presents-uscl-2026/matches",
+    },
+    {
+      title: "2. Pramukh Cup 2026, match list (Past and Live tabs)",
+      note: "Your tournament. It has no matches yet, so an empty match list is still a pass.",
+      src: "https://iframe.cricheroes.com/tournament/2321093/Pramukh-Cup-2026--Outdoor-Cricket-Tournament/matches",
+    },
+    {
+      title: "3. Pramukh Cup 2026, points table (Standings page)",
+      note: "This address is a guess. If boxes 1 and 2 work and this one shows an error, the Standings page needs a different address from CricHeroes.",
+      src: "https://iframe.cricheroes.com/tournament/2321093/Pramukh-Cup-2026--Outdoor-Cricket-Tournament/point-table",
+    },
+  ];
+
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+  const frame = (src, title) =>
+    '<iframe src="' + esc(src) + '" title="' + esc(title) + '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+
+  const openLink = (src) =>
+    esc(src.replace(/^https:\/\/iframe\.cricheroes\.com\//, "https://cricheroes.com/"));
+
+  document.getElementById("tests").innerHTML = tests
+    .map((t) =>
+      '<section><div class="head"><h2>' + esc(t.title) + '</h2><a href="' + openLink(t.src) + '" target="_blank" rel="noopener noreferrer">Open on CricHeroes</a></div>' +
+      '<p class="note">' + esc(t.note) + "</p>" + frame(t.src, t.title) + "</section>")
+    .join("");
+
+  const form = document.getElementById("try");
+  const input = document.getElementById("link");
+  const msg = document.getElementById("try-msg");
+  const box = document.getElementById("try-box");
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const found = input.value.trim().match(/cricheroes\.com\/tournament(?:-embed\/\d+)?\/(\d+)\/([^\/?#\s]+)/i);
+    if (!found) {
+      msg.className = "note error";
+      msg.textContent = "That doesn't look like a CricHeroes tournament address. It needs /tournament/ followed by a number and a name.";
+      box.innerHTML = "";
+      return;
+    }
+    const src = "https://iframe.cricheroes.com/tournament/" + found[1] + "/" + found[2] + "/matches";
+    msg.className = "note";
+    msg.textContent = "Showing " + src;
+    box.innerHTML = frame(src, "Tournament you pasted");
+  });
+}
+</script>
+</body>
+</html>
