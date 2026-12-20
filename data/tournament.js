@@ -75,8 +75,11 @@ window.CUP_DATA = {
      wallpaper    - banner image for the team (3:1, about 1500 x 500), for
                     example "img/teams/pragji-veers.jpg". Leave "" to show
                     the team name in the cinematic title lettering.
-     profileImage - small round badge in the schedule and standings.
-                    Leave "" for the lettered badge.
+     profileImage - the captain's headshot, square, in img/captains/. It
+                    takes the place of the team's lettered circle in the
+                    schedule and the standings. Leave "" for the lettered
+                    circle. Give the captain's entry in players the same
+                    photo (see below) so their player card matches.
      cartoonAvatars - leave out. Every team's players get the same set of
                     cartoon cricketer avatars, each in the team's
                     jerseyColor. Add cartoonAvatars: false to a team to show
@@ -95,8 +98,8 @@ window.CUP_DATA = {
     /* ----- Group A ----- */
     {
       teamName: "Pragji Veers", zone: "Brampton East 1", group: "A",
-      captainName: "Rajiv Tarsarya", jerseyColor: "#0b3a75", wallpaper: "", profileImage: "",
-      players: ["Rajiv Tarsarya", "Akshar Patel", "Ricky Patel", "Vivek Patel",
+      captainName: "Rajiv Tarsarya", jerseyColor: "#0b3a75", wallpaper: "", profileImage: "img/captains/pragji-veers.jpg",
+      players: [{ name: "Rajiv Tarsarya", photo: "img/captains/pragji-veers.jpg" }, "Akshar Patel", "Ricky Patel", "Vivek Patel",
                 "Vipul Patel", "Vansh Patel", "Harit Patel", "Mit J Patel",
                 "Siddharth Patel", "Jigs Patel", "Kalpesh Narola", "Moksh Beldar",
                 "Jay Beldar", "Raj Patel"],
@@ -110,22 +113,22 @@ window.CUP_DATA = {
     },
     {
       teamName: "Keshav Warriors", zone: "Scarborough", group: "A",
-      captainName: "Akshesh Patel", jerseyColor: "#1e6b3f", wallpaper: "", profileImage: "",
-      players: ["Akshesh Patel", "Kirtan", "Sujal Patel", "Harshid Patel",
+      captainName: "Akshesh Patel", jerseyColor: "#1e6b3f", wallpaper: "", profileImage: "img/captains/keshav-warriors.jpg",
+      players: [{ name: "Akshesh Patel", photo: "img/captains/keshav-warriors.jpg" }, "Kirtan", "Sujal Patel", "Harshid Patel",
                 "Hardik Patel", "Bhavin Paladiya", "Kirtan Barot", "Tushar Rana",
                 "Parthrajsinh Mahida", "Anuj", "Harsh Patel", "Om Trivedi"],
     },
     {
       teamName: "Sarvasva", zone: "Miss / NY / Vaughan", group: "A",
-      captainName: "Harshil Bhatt", jerseyColor: "#5a2d8c", wallpaper: "", profileImage: "",
-      players: ["Harshil Bhatt", "Vraj Patel", "Kishan Thakkar", "Yogesh Patel",
+      captainName: "Harshil Bhatt", jerseyColor: "#5a2d8c", wallpaper: "", profileImage: "img/captains/sarvasva.jpg",
+      players: [{ name: "Harshil Bhatt", photo: "img/captains/sarvasva.jpg" }, "Vraj Patel", "Kishan Thakkar", "Yogesh Patel",
                 "Bhavesh Patel", "Bhavik Patel", "Kishan Desai", "Bankim Modi",
                 "Dweep Dave", "Ankit Lakhani", "Dhruv Chetan Soni"],
     },
     {
       teamName: "Keshav Kings", zone: "Etobicoke 2", group: "A",
-      captainName: "Tarang Patel", jerseyColor: "#8f6200", wallpaper: "", profileImage: "",
-      players: ["Tarang Patel", "Jaimin Gor", "Yash Brahmbhatt", "Smit Patel",
+      captainName: "Tarang Patel", jerseyColor: "#8f6200", wallpaper: "", profileImage: "img/captains/keshav-kings.jpg",
+      players: [{ name: "Tarang Patel", photo: "img/captains/keshav-kings.jpg" }, "Jaimin Gor", "Yash Brahmbhatt", "Smit Patel",
                 "Sagar Patel", "Purvesh Patel", "Chintan Patel", "Jayesh Makwana",
                 "Tirth Patel", "Krrish Patel", "Dhyeykumar Patel", "Biren Patel",
                 "Rahil Kanani"],
@@ -134,38 +137,38 @@ window.CUP_DATA = {
     /* ----- Group B ----- */
     {
       teamName: "BE Sevaks", zone: "Brampton East 2", group: "B",
-      captainName: "Pradeep Moradiya", jerseyColor: "#b8461b", wallpaper: "", profileImage: "",
-      players: ["Pradeep Moradiya", "Vijay Patel", "Sharad", "Ritesh Dalwadi",
+      captainName: "Pradeep Moradiya", jerseyColor: "#b8461b", wallpaper: "", profileImage: "img/captains/be-sevaks.jpg",
+      players: [{ name: "Pradeep Moradiya", photo: "img/captains/be-sevaks.jpg" }, "Vijay Patel", "Sharad", "Ritesh Dalwadi",
                 "Yogesh Patel", "Prakash Patel", "Mayur Patel", "Gautam Amin",
                 "Rakesh Soni", "Hitesh Brahmbhatt", "Jay Vijay Patel", "Dev",
                 "Vishal"],
     },
     {
       teamName: "Samp Spartans", zone: "Brampton West", group: "B",
-      captainName: "Het Surani", jerseyColor: "#0f6e7e", wallpaper: "", profileImage: "",
-      players: ["Het Surani", "Rohan Patel", "Darshnik Patel", "Niraj Patel",
+      captainName: "Het Surani", jerseyColor: "#0f6e7e", wallpaper: "", profileImage: "img/captains/samp-spartans.jpg",
+      players: [{ name: "Het Surani", photo: "img/captains/samp-spartans.jpg" }, "Rohan Patel", "Darshnik Patel", "Niraj Patel",
                 "Paras Patel", "Nehanshu Nai", "Piyush Patel", "Amrish Kotecha",
                 "Chirag", "Gyan", "Kaushal", "Ravin Inamdar",
                 "Ruddresh Patel"],
     },
     {
       teamName: "Mahant Mavericks", zone: "Hamilton / KWC", group: "B",
-      captainName: "Vrajesh Tailor", jerseyColor: "#343f4f", wallpaper: "", profileImage: "",
-      players: ["Vrajesh Tailor", "Parth Patel", "Jayesh Sabaliya", "Yash Patel",
+      captainName: "Vrajesh Tailor", jerseyColor: "#343f4f", wallpaper: "", profileImage: "img/captains/mahant-mavericks.jpg",
+      players: [{ name: "Vrajesh Tailor", photo: "img/captains/mahant-mavericks.jpg" }, "Parth Patel", "Jayesh Sabaliya", "Yash Patel",
                 "Dhrumilkumar Patel", "Jackie Desai", "Rajdeep Zala", "Aditya Limbachiya",
                 "Bhavin Surti", "Vaibhav Surti", "Rudra Patel", "Trushar Bhavsar"],
     },
     {
       teamName: "Pramukh Warriors", zone: "Etobicoke 1", group: "B",
-      captainName: "Ritesh Patel", jerseyColor: "#7d1748", wallpaper: "", profileImage: "",
-      players: ["Ritesh Patel", "Yash Patel", "Gunjan", "Patel Harsh",
+      captainName: "Ritesh Patel", jerseyColor: "#7d1748", wallpaper: "", profileImage: "img/captains/pramukh-warriors.jpg",
+      players: [{ name: "Ritesh Patel", photo: "img/captains/pramukh-warriors.jpg" }, "Yash Patel", "Gunjan", "Patel Harsh",
                 "Sanket", "Harsh Patel", "Siddharth Patel", "Devdatt Gadhvi",
                 "Pankaj Patel", "Vinit Usdad", "Jalat Patel", "Jenish Vekariya"],
     },
     {
       teamName: "Sahajanandi Team", zone: "Etobicoke 3", group: "B",
-      captainName: "Hari Lakhani", jerseyColor: "#2251b8", wallpaper: "", profileImage: "",
-      players: ["Hari Lakhani", "Jay Parekh", "Yogesh Jodhani", "Divyesh Parekh",
+      captainName: "Hari Lakhani", jerseyColor: "#2251b8", wallpaper: "", profileImage: "img/captains/sahajanandi-team.jpg",
+      players: [{ name: "Hari Lakhani", photo: "img/captains/sahajanandi-team.jpg" }, "Jay Parekh", "Yogesh Jodhani", "Divyesh Parekh",
                 "Bakul Parekh", "Kunal Dhakan", "Chetan Soni", "Manav Parekh",
                 "Ved", "Yash Khandla", "Parth Patel", "Keval Patel",
                 "Ruchir"],

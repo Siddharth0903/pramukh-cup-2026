@@ -67,12 +67,14 @@
     return team && team.jerseyColor ? ' style="--team:' + Cup.esc(team.jerseyColor) + '"' : "";
   }
 
-  /* Small round team badge: the team's profileImage, or its initials.
-     A name that is not a listed team (the final's "Group A winner") gets an
-     outlined badge. */
-  Cup.badge = function (team) {
+  /* Small round team badge: the team's profileImage (the captain's
+     headshot), or its initials. With plain set it is always the initials,
+     for places where a face would be read as someone else's (beside another
+     player's name). A name that is not a listed team (the final's
+     "Group A winner") gets an outlined badge. */
+  Cup.badge = function (team, plain) {
     var label = Cup.esc(Cup.shortLabel(team.teamName));
-    if (team.profileImage) {
+    if (team.profileImage && !plain) {
       return (
         '<img class="badge" src="' + Cup.esc(team.profileImage) + '" alt="" ' +
         'data-fallback="badge" data-label="' + label + '"' + colorStyle(team) + ">"

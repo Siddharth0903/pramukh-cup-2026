@@ -6,13 +6,17 @@ https://codewvansh.github.io/pramukh-cup-2026/
 
 - **Where changes are made:** the site is built and edited as the Claude
   artifact "Pramukh Cup 2026" (see README.md, the handover notes). This
-  copy matches artifact version 1797750297-2630 (20 Dec 2026). After the
+  copy matches artifact version 1797751939-357e (20 Dec 2026: captain
+  headshots in `img/captains/`). After the
   artifact changes, copy its files here again, as they are, and push to
   `main`; Pages updates within a minute or two.
-- **No match day updates here.** Results saved on the organisers' admin
-  page live in the artifact's database on claude.ai, which only the
-  claude.ai link can read. This copy shows `data/tournament.js` only: to
-  show results here, copy them into that file and push.
+- **No match day updates here yet.** Results saved on the organisers'
+  admin page live in the artifact's database on claude.ai, which only the
+  claude.ai link can read. This copy shows `data/tournament.js` only.
+  Live updates for this address are being moved to Firebase (a free
+  Google database both this site and a new admin page can reach); until
+  that is in place, to show results here, copy them into that file and
+  push.
 - **The admin page is not hosted here**, on purpose: it only works at its
   own claude.ai link, and visitors should not find it. A backup of its
   files is on the `claude/admin-site` branch, which GitHub Pages does not

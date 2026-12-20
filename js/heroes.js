@@ -81,10 +81,12 @@
     return found ? Cup.playerPicture(team, found) : Cup.placeholderPicture(team.jerseyColor);
   }
 
+  /* The team under a player's name, with its lettered circle: the
+     captain's headshot here would look like the player's own photo. */
   function teamLine(name) {
     if (!has(name)) return "";
     var team = Cup.team(name);
-    return '<span class="cap-team">' + Cup.badge(team) + "<span>" + esc(name) + "</span></span>";
+    return '<span class="cap-team">' + Cup.badge(team, true) + "<span>" + esc(name) + "</span></span>";
   }
 
   function capCard(kind) {
