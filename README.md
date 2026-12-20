@@ -450,9 +450,14 @@ Asked for by the owner: **professional and modest**, not flashy.
 ## Known gaps
 
 - Squads: a few players signed up with a first name only (for example
-  "Sharad", "Dev", "Gunjan", "Ved"), and Pramukh Warriors lists both
+  "Sharad", "Gunjan", "Ved"), and Pramukh Warriors lists both
   "Patel Harsh" and "Harsh Patel", which may be the same player. Kept as
-  signed up until the organisers say otherwise.
+  signed up until the organisers say otherwise. On 20 Dec 2026 the owner
+  took 12 players off the squads: Dev and Vishal (BE Sevaks), Dilip Nandha
+  and Rakesh Vyas (Tapo Murti Central), Biren Patel and Rahil Kanani
+  (Keshav Kings), Amrish Kotecha and Gyan (Samp Spartans), Jenish Vekariya
+  (Pramukh Warriors), and Moksh Beldar, Jigs Patel and Raj Patel (Pragji
+  Veers).
 - The Rules page (off for now) still has OISCT 2025's wording, which
   describes 8-a-side indoor play ("maximum of 8 players",
   the Impact Player rule for 8 v 9, "7 wickets (8 batsmen)"), but the
