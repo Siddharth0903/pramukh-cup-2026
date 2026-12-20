@@ -4,26 +4,26 @@ This repository is a hosted copy of the Pramukh Cup 2026 website. GitHub
 Pages serves it from the `main` branch, root folder, at
 https://codewvansh.github.io/pramukh-cup-2026/
 
-- **Where changes are made:** the site is built and edited as the Claude
-  artifact "Pramukh Cup 2026" (see README.md, the handover notes). This
-  copy matches artifact version 1797751939-357e (20 Dec 2026: captain
-  headshots in `img/captains/`). After the
-  artifact changes, copy its files here again, as they are, and push to
-  `main`; Pages updates within a minute or two.
-- **No match day updates here yet.** Results saved on the organisers'
-  admin page live in the artifact's database on claude.ai, which only the
-  claude.ai link can read. This copy shows `data/tournament.js` only.
-  Live updates for this address are being moved to Firebase (a free
-  Google database both this site and a new admin page can reach); until
-  that is in place, to show results here, copy them into that file and
-  push.
-- **The admin page is not hosted here**, on purpose: it only works at its
-  own claude.ai link, and visitors should not find it. A backup of its
-  files is on the `claude/admin-site` branch, which GitHub Pages does not
-  serve.
+- **Where changes are made:** the site is built and checked as the Claude
+  artifact "Pramukh Cup 2026" (see README.md, the handover notes), and its
+  files are copied here as they are, then pushed to `main`; Pages updates
+  within a minute or two. Since 20 Dec 2026 this repository is ahead of
+  the artifact in one way: live match day updates through Firebase
+  (`js/live.js`, `js/vendor/firestore.js`, `tools/firebase/`), which only
+  work here. When copying from the artifact, keep those.
+- **Match day updates show here, live.** The organisers' admin page saves
+  to a Firebase database that this site listens to (README.md, "Match day
+  updates"). Nobody needs to sign in to see them.
+- **The admin page is not in this repository**, on purpose: it has its own
+  repository and address, and nothing here links to it, so visitors don't
+  come across it. It loads this site's data and scripts from
+  `/pramukh-cup-2026/`, so keep this repository's name and those files'
+  paths as they are. An older admin page for claude.ai is kept on the
+  `claude/admin-site` branch, which GitHub Pages does not serve; it is
+  retired.
 - **Files only in this repository:** `HOSTING.md` (this file), `.nojekyll`
-  (tells GitHub Pages to serve the files as they are) and
-  `cricheroes-frame-test.html`.
+  (tells GitHub Pages to serve the files as they are),
+  `cricheroes-frame-test.html`, and the Firebase files named above.
 - **`cricheroes-frame-test.html`**, at
   https://codewvansh.github.io/pramukh-cup-2026/cricheroes-frame-test.html,
   checks whether CricHeroes lets its pages show inside this site. On 19 Dec

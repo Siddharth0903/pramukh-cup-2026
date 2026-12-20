@@ -7,10 +7,18 @@ Read this first if you are a chat (or a person) picking up work on this site.
 The website for Pramukh Cup 2026, a Toronto cricket tournament. It began as a
 copy of the OISCT 2025 site and was then redesigned.
 
-- It lives in one Claude artifact: https://claude.ai/artifact/XzcMhhhRN6vD6k54WXMzLx
-  (slug `fafd581b-8630-4ea3-87fa-47b958aec969`).
-- **The artifact's files are the site and the source.** There is no build step,
-  no framework and no other copy. Plain HTML, CSS and JavaScript.
+- **The address to share** is GitHub Pages:
+  https://codewvansh.github.io/pramukh-cup-2026/, served from the `main`
+  branch of the GitHub repository `codewvansh/pramukh-cup-2026` (see
+  HOSTING.md there). Match day updates show live only at this address.
+- It is built and checked as a Claude artifact,
+  https://claude.ai/artifact/XzcMhhhRN6vD6k54WXMzLx (slug
+  `fafd581b-8630-4ea3-87fa-47b958aec969`), private to the owner, and its
+  files are copied to the repository as they are. The artifact cannot reach
+  the live updates database (claude.ai pages cannot reach outside
+  services), so there it shows `data/tournament.js` only.
+- There is no build step and no framework: plain HTML, CSS and JavaScript.
+  The one built file is `js/vendor/firestore.js` (see "Match day updates").
 - An earlier React (Create React App) version existed. It is retired. Do not
   bring it back or add a build step.
 
@@ -29,8 +37,9 @@ copy of the OISCT 2025 site and was then redesigned.
 4. **Do not rename or move files.** Adding files is fine.
 5. **Check phone and desktop.** The layout switches at 768px: bottom tab bar
    below, links in the top bar above. Nothing may scroll sideways at 320px.
-   Check the admin artifact too (see "Match day updates") if you touch the
-   schedule, the caps, the teams or `js/live.js`.
+   Check the admin page too (see "Match day updates") if you touch the
+   schedule, the caps, the teams, `js/core.js`, `js/standings.js` or
+   `js/live.js`: it loads those files from this site.
 6. If you change how something works, update this file in the same publish.
 
 ## How to publish a change (Claude artifact tools)
@@ -54,13 +63,15 @@ copy of the OISCT 2025 site and was then redesigned.
 | `data/rules.js` | The wording of the Rules page. Not loaded now (see "Rules, off for now"). |
 | `js/core.js` | Shared helpers (`Cup.esc`, `Cup.badge`, `Cup.banner`, `Cup.players`, `Cup.playerPicture`, `Cup.findTeam`, `Cup.isTBA`, `Cup.link`, pop-up helpers, image fallbacks). The CricHeroes frame helpers (`Cup.embed`, `Cup.hasEmbed`, `Cup.cricheroesLink`) are still here but no page uses them now. |
 | `js/avatars.js` | `Cup.avatar(seed, colour)`: draws the cartoon cricketer as inline SVG, in the team's jersey colour. `seed` picks the avatar; `Cup.avatarSeeds` in `js/core.js` gives each team the same set in its own scrambled order. |
-| `js/live.js` | Reads the match-day saves from the artifact's database and lays them over `Cup.data.schedule` and `Cup.data.caps`; does the saving when the separate admin page asks (see "Match day updates"). Loads right after `js/core.js`, before the pages. |
+| `js/live.js` | Listens to the match day updates in the organisers' Firebase database and lays them over `Cup.data.schedule` and `Cup.data.caps` (see "Match day updates"). Holds the Firebase project settings (`FIREBASE`). Loads right after `js/core.js`, before the pages. |
+| `js/vendor/firestore.js` | The Firestore listener `js/live.js` loads once the page has drawn: a small build of the official Firebase JS SDK (Apache License 2.0), made from `tools/firebase/` (`npm install && npm run build` there). Do not edit by hand. |
+| `tools/firebase/` | The source and recipe for `js/vendor/firestore.js`. Not loaded by the site. |
 | `js/schedule.js` | Schedule page: Past / Live / Upcoming tabs, search and group buttons; the CricHeroes card and score cards on Past and Live; the fixture rows of Upcoming (`Cup.fixtures.list`, `Cup.fixtures.status`, also used by team pages); the match pop-up; the scroll, tap and "Opening CricHeroes" motion. Rows and cards put the two teams side by side, "Team 1 v Team 2". |
 | `js/home.js` | Home page: one full-screen stage around the crest (rings, countdown, date and venue) over the animated background; scrolling down shows About the tournament (with the motto) and BAPS Charities. Their wording is at the top of the file. No fixtures and no buttons to other pages (owner's request, Dec 2026). |
 | `js/ball.js` | The 3D cricket ball (`Cup.ball.mount`): one small WebGL shader, no library. Used by the loading screen. |
 | `js/loader.js` | The loading screen in `index.html`: the ball bounces while the crest and fonts load, then clears. Sets `Cup.ready`, which Home waits for before its entrance. |
 | `js/teams.js` | Teams page (only a card per team: cinematic banner, name and zone; the card opens the team) and each team's page (banner, facts, the player cards, the team's matches). |
-| `js/standings.js` | Standings: one card per group holding its points table (Pos, Team, M, W, L, Pts, NRR), worked out from the schedule's results, and the small CricHeroes card under them. `Cup.standings.leaders()` gives each group's leader (the admin artifact's copy of this file uses it for the final). |
+| `js/standings.js` | Standings: one card per group holding its points table (Pos, Team, M, W, L, Pts, NRR), worked out from the schedule's results, and the small CricHeroes card under them. `Cup.standings.leaders()` gives each group's leader (the admin page loads this file and uses it for the final). |
 | `js/heroes.js` | Heroes page (the fifth tab): the Orange Cap and Purple Cap cards and the CricHeroes leaderboard card. |
 | `js/rules.js` | Rules page (reads `data/rules.js`): search, jump chips, one card per section. Not loaded now. |
 | `js/sponsors.js` | Sponsors page. Not loaded now. |
@@ -252,42 +263,68 @@ in place. To bring it back: add its `<script>` line to `index.html` before
 Asked for by the owner (Dec 2026) so results can be moved on during the
 day without editing files, and kept off this site (owner's request,
 Dec 2026): visitors see no link, page or wording about it, and `#admin`
-leads nowhere. The admin page is a **separate, private artifact**,
-"Pramukh Cup Admin" (slug `ea6f0f6f-617b-4422-80d1-62609a8fc0ba`), with its own README. Work on
-it there.
+leads nowhere. The admin page is a **separate site with its own GitHub
+repository** and its own README. Its address is not written in this
+repository, on purpose: the owner has it.
 
-- **How it saves**: the admin page shows this site inside itself (a live
-  embed, "What visitors see") and passes it each change as the embed's
-  input. `js/live.js` here checks the PIN, saves to this artifact's
-  database with the viewer's own access, and answers with `embed.emit()`
-  (the protocol is described in `js/live.js`, "The organisers' page").
-  Nothing happens unless the admin page embeds the site. So the admin page
-  works only on claude.ai, signed in, with this site in its page.
-- **PIN**: 6 digits, known to the owner; it is never written down in the
-  files. `PIN_HASH` in `js/live.js` here and in the admin artifact's
-  `js/admin.js` hold the SHA-256 of `"pramukh-cup-admin:" + PIN`. To change
-  the PIN, change both.
-- **Who can really save**: this artifact's database rule
-  `{ path: "", read: "view", write: "admin" }`, declared with the artifact
-  (not in a file), with `user: {}`. Only the owner and the artifact's
-  Editors can write, whatever page asks.
-- **Where it is kept** (`js/live.js`): collection `matches`, one document
-  per changed entry, keyed from its `series` or `title` ("Match 3" is
-  `match-3`, "Final" `final`, "Opening ceremony" `opening-ceremony`), with
-  only the fields that differ from the file (`status`, `score1`, `score2`,
-  `result`, `cricheroes`, `team1`, `team2`) and `at`. Collection `heroes`,
-  documents `orange` and `purple`, `{ rows, at }`. Renaming a match's
-  `series` in the file changes its key, so its saved changes stop showing
-  (Reset first, or save it again after).
-- **Who sees it**: every visitor signed in to claude.ai sees saved changes
-  within seconds, on every page (the open page draws again without moving).
-  A visitor who is signed out, or the site on another host, sees the file
-  only. After the day, copy the final results into `data/tournament.js`
-  if the site is to move to a normal host.
-- The admin artifact has its own copies of `data/tournament.js`,
-  `js/core.js`, `js/standings.js` and `css/site.css`, but takes the
-  schedule, teams and caps from this site's answers, so editing
-  `data/tournament.js` here is enough.
+- **Where updates are kept**: one document, `live/state`, in the
+  organisers' Firebase project (Cloud Firestore, free Spark plan, location
+  northamerica-northeast2, Toronto). `FIREBASE` at the top of `js/live.js`
+  names the project (`apiKey` and `projectId`: "Web API Key" and "Project
+  ID" in the Firebase console's Project settings > General). These are not
+  secret; the rules below decide who may do what. Empty settings: no live
+  updates, the file only.
+- **What the document holds**: `matches`, one entry per changed schedule
+  entry, keyed from its `series` or `title` ("Match 3" is `match-3`,
+  "Final" `final`, "Opening ceremony" `opening-ceremony`), with only the
+  fields that differ from the file (`status`, `score1`, `score2`,
+  `result`, `cricheroes`, `team1`, `team2`) and `at`; and `heroes`,
+  `orange` and `purple`, each `{ rows, at }`. Renaming a match's `series`
+  in the file changes its key, so its saved changes stop showing (Reset
+  first, or save it again after).
+- **Who sees it**: every visitor at the GitHub Pages address, signed in to
+  nothing, within a second or two, on every page (the open page draws
+  again without moving). `js/live.js` keeps one connection while the page
+  is in view and lets go after a minute in the background (Firestore's
+  free plan allows 50,000 reads a day; each save costs one read per open
+  page, so a full match day stays well inside it).
+- **Who can save**: only the admin login, `pramukh-cup-admin@example.com`
+  in the project's Authentication > Users (a login name, not a mailbox).
+  Its password is the admin PIN (6 digits), so Google checks the PIN; it
+  is not written in either site's code. The admin page makes that login
+  the first time ("First time here? Set the PIN"); once it exists, nobody
+  can make it again from the page. To change the PIN, delete that user in
+  Authentication > Users, then set the PIN again on the admin page. The
+  database's rules (Firestore > Rules in the console, not in a file here)
+  are:
+
+  ```
+  rules_version = '2';
+  service cloud.firestore {
+    match /databases/{database}/documents {
+      match /live/{doc} {
+        allow read: if true;
+        allow write: if request.auth != null
+                     && request.auth.token.email == "pramukh-cup-admin@example.com";
+      }
+    }
+  }
+  ```
+- **How the admin page works**: it is served from the same host
+  (codewvansh.github.io) and loads this site's `css/site.css`,
+  `data/tournament.js`, `js/core.js`, `js/live.js` and `js/standings.js`
+  from `/pramukh-cup-2026/`, so both always agree on the schedule, the keys
+  and how saves are laid over the file. It signs in with the PIN, writes
+  through Firestore's REST API, and shows this site in a frame ("What
+  visitors see"). `js/live.js` gives it `Cup.live.keys`, `base`, `saved`,
+  `put` and `config` for that. So renaming or moving those files, or this
+  repository, breaks the admin page.
+- **The old claude.ai admin artifact** ("Pramukh Cup Admin", slug
+  `ea6f0f6f-617b-4422-80d1-62609a8fc0ba`) saved to the artifact's own
+  database through an embed. It is retired: this site no longer reads that
+  database or answers that page.
+- After the day, copy the final results into `data/tournament.js` if the
+  Firebase project is to be closed.
 
 A typo in `data/tournament.js` (missing comma or quote) blanks the site with a
 "tournament data could not be loaded" message. Check the syntax before publishing.
@@ -404,8 +441,11 @@ Asked for by the owner: **professional and modest**, not flashy.
 - OISCT branding replaced everywhere with the Pramukh Cup crest.
 - No visitor tracking. The only database is the match day saves (see
   "Match day updates"); everything else is static.
-- The admin page is a separate private artifact, not part of this site
-  (owner's request, Dec 2026).
+- The admin page is a separate site, not part of this one (owner's
+  request, Dec 2026). Live updates moved from the artifact's database on
+  claude.ai to Firebase (owner's choice, 20 Dec 2026), so they reach the
+  GitHub Pages address, which visitors open without signing in to
+  anything.
 
 ## Known gaps
 
@@ -462,8 +502,8 @@ Asked for by the owner: **professional and modest**, not flashy.
 
 ## Putting it on a normal web host
 
-Copy every file as it is to any static host (Netlify, GitHub Pages, and so
-on). No build command; the publish folder is the site root. The admin page's
-saves live in the artifact's database on claude.ai and do not come along:
-on another host the site shows `data/tournament.js` only, and the admin
-page cannot reach it.
+It is on GitHub Pages already (see "What this is"). For another static host,
+copy every file as it is; no build command, and the publish folder is the
+site root. The live updates come along (any host can read the Firebase
+database), but the admin page expects this site at `/pramukh-cup-2026/` on
+its own host, so it would need its paths changed.

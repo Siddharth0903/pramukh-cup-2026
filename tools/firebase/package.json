@@ -1,0 +1,12 @@
+{
+  "name": "pramukh-cup-firestore-bundle",
+  "private": true,
+  "description": "Builds js/vendor/firestore.js: the Firestore listener the site loads for match day updates.",
+  "scripts": {
+    "build": "esbuild entry.js --bundle --minify --format=iife --legal-comments=eof --target=es2017 --alias:re2js=./re2js-stub.js --banner:js=\"/*! Pramukh Cup: Firestore listener built from the Firebase JS SDK 13.5.1 (Apache License 2.0). Source: tools/firebase/entry.js */\" --outfile=../../js/vendor/firestore.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "firebase": "13.5.1"
+  }
+}
