@@ -15,9 +15,10 @@
    match without one links to the tournament's past or live matches.
    Upcoming keeps the plain rows. Both show the two teams side by side,
    facing each other with a "v" between them (owner's request, Dec 2026).
-   Until the Pramukh Cup's own matches are played, cricheroesPreview in
-   data/tournament.js can fill Past and Live with sample cards (marked
-   "Preview") that link to matches of other tournaments on CricHeroes.
+   Every CricHeroes link goes to the Pramukh Cup's own tournament there
+   (tournament.cricheroes) or to its matches: the sample cards from other
+   tournaments that showed before the day are gone (owner's request,
+   Dec 2026).
 
    Motion: cards and rows rise in as they scroll into view, buttons ripple
    where they are pressed, and a CricHeroes button shows a short "Opening
@@ -184,15 +185,6 @@
     return base && CH_PATHS[key] ? base.replace(/\/+$/, "") + CH_PATHS[key] : base;
   }
 
-  /* cricheroesPreview, while it is on and its "until" date has not come. */
-  function previewData() {
-    var p = Cup.data.cricheroesPreview;
-    if (!p || p.on === false) return null;
-    var until = new Date(String(p.until || "") + "T00:00:00");
-    if (!isNaN(until.getTime()) && new Date() >= until) return null;
-    return p;
-  }
-
   /* The team named as winner in the result ("Pragji Veers won by 12 runs"). */
   function winner(match) {
     var result = String(match.result || "").toLowerCase();
@@ -252,9 +244,9 @@
     );
   }
 
-  /* One score card. "index" is the entry's place in the schedule (real
-     matches open their pop-up); preview cards have none and do not open. */
-  function card(match, index, state, base, preview) {
+  /* One score card. "index" is the entry's place in the schedule (it opens
+     the match's pop-up). */
+  function card(match, index, state, base) {
     if (isEvent(match)) {
       return (
         '<li class="rcard-event rv">' +
@@ -267,23 +259,17 @@
 
     var own = Cup.link(match.cricheroes);
     var win = state === "past" ? winner(match) : "";
-    var label = preview
-      ? match.series || "Another tournament"
-      : [isFinal(match) ? "Final" : match.series, match.group ? "Group " + match.group : ""].filter(has).join(" · ");
-    var mark = (state === "live" && !preview ? liveMark() : "") +
-      (preview ? '<span class="rcard__tag">Preview</span>'
-        : state === "past" ? '<span class="rcard__time">' + esc(isTBA(match.matchTime) ? "Result" : match.matchTime) + "</span>" : "");
+    var label = [isFinal(match) ? "Final" : match.series, match.group ? "Group " + match.group : ""].filter(has).join(" · ");
+    var mark = state === "live" ? liveMark()
+      : state === "past" ? '<span class="rcard__time">' + esc(isTBA(match.matchTime) ? "Result" : match.matchTime) + "</span>" : "";
 
     var result = has(match.result)
       ? esc(match.result)
-      : state === "past" && !preview ? "Result to be added" : "";
-
-    var tagOpen = preview ? '<div class="rcard__main">' : '<button type="button" class="rcard__main" data-match="' + index + '">';
-    var tagClose = preview ? "</div>" : "</button>";
+      : state === "past" ? "Result to be added" : "";
 
     return (
-      '<li class="rcard rcard--' + state + (isFinal(match) ? " is-final" : "") + (preview ? " is-preview" : "") + ' rv">' +
-        tagOpen +
+      '<li class="rcard rcard--' + state + (isFinal(match) ? " is-final" : "") + ' rv">' +
+        '<button type="button" class="rcard__main" data-match="' + index + '">' +
           '<span class="rcard__head"><span class="rcard__label">' + esc(label) + '</span><span class="rcard__mark">' + mark + "</span></span>" +
           '<span class="rcard__teams">' +
             side(match.team1, match.score1, match.score2, state, win === match.team1) +
@@ -291,17 +277,14 @@
             side(match.team2, match.score2, match.score1, state, win === match.team2) +
           "</span>" +
           (result ? '<span class="rcard__result' + (has(match.result) ? "" : " is-quiet") + '">' + result + "</span>" : "") +
-        tagClose +
+        "</button>" +
         goButton(own || chLink(base, state), state, !!own) +
       "</li>"
     );
   }
 
-  /* Score cards, under a heading per date (real matches) or in one list (preview). */
-  function cardList(items, state, base, preview) {
-    if (preview) {
-      return '<ul class="rcards">' + items.map(function (m) { return card(m, -1, state, base, true); }).join("") + "</ul>";
-    }
+  /* Score cards, under a heading per date. */
+  function cardList(items, state, base) {
     var order = [];
     var byDate = {};
     items.forEach(function (item) {
@@ -314,7 +297,7 @@
         '<section class="day">' +
           '<div class="day__head"><h2 class="day__title">' + esc(key || "Date to be announced") + "</h2></div>" +
           '<ul class="rcards">' +
-            byDate[key].map(function (item) { return card(item.match, item.index, state, base, false); }).join("") +
+            byDate[key].map(function (item) { return card(item.match, item.index, state, base); }).join("") +
           "</ul>" +
         "</section>"
       );
@@ -329,7 +312,7 @@
     "</svg>";
 
   /* The big CricHeroes card at the top of Past and Live. */
-  function hub(tab, base, preview) {
+  function hub(tab, base) {
     var href = chLink(base, tab);
     if (!href) return "";
     var live = tab === "live";
@@ -339,7 +322,6 @@
         '<p class="ch-hub__eyebrow">' +
           (live ? '<span class="live-dot" aria-hidden="true"></span>Live scoring' : "Scorecards") +
           '<span class="ch-hub__on">on CricHeroes</span>' +
-          (preview && Cup.link(preview.link) ? '<span class="ch-hub__preview">Preview</span>' : "") +
         "</p>" +
         '<h2 class="ch-hub__title" id="ch-hub-title">' + (live ? "Follow every ball as it happens" : "Every match, ball by ball") + "</h2>" +
         '<p class="ch-hub__text">' +
@@ -612,7 +594,6 @@
       var hubBox = root.querySelector("#schedule-hub");
       var toast = root.querySelector("#out-toast");
       var toastTimer = 0;
-      var preview = previewData();
       var group = "";
       var announce = false;
 
@@ -653,20 +634,12 @@
         });
 
         var scored = tab !== "upcoming";
-        var sample = usePreview(tab);
-        if (sample) {
-          results.innerHTML =
-            '<p class="preview-note rv"><span class="preview-note__tag">Preview</span>' +
-              "<span>Sample cards linked to matches from other tournaments on CricHeroes, to try the buttons. " +
-              "Pramukh Cup matches take their place once they are played.</span>" +
-            "</p>" +
-            cardList(sample, tab, hubBase(), true);
-        } else if (!items.length) {
+        if (!items.length) {
           results.innerHTML = '<p class="panel empty rv">' + esc(emptyText(tab, all.length)) + "</p>";
         } else if (!shown.length) {
           results.innerHTML = '<p class="panel empty rv">No matches for that search. Try a different team, zone or group.</p>';
         } else if (scored) {
-          results.innerHTML = cardList(shown, tab, hubBase(), false);
+          results.innerHTML = cardList(shown, tab, hubBase());
         } else {
           results.innerHTML = list(shown);
           results.querySelectorAll(".day__head, .fixtures > li").forEach(function (el) { el.classList.add("rv"); });
@@ -680,16 +653,9 @@
         }
       }
 
-      /* Preview cards for Past or Live while that tab has no Pramukh Cup match. */
-      function usePreview(key) {
-        if (!preview || key === "upcoming" || countMatches(byTab[key])) return null;
-        var cards = (preview[key] || []).filter(function (m) { return m && has(m.team1) && has(m.team2); });
-        return cards.length ? cards : null;
-      }
-
-      /* The CricHeroes address the hub opens: the preview's while it shows. */
+      /* The Pramukh Cup's page on CricHeroes, which the big card opens. */
       function hubBase() {
-        return (usePreview(tab) && Cup.link(preview.link)) || (Cup.data.tournament || {}).cricheroes;
+        return (Cup.data.tournament || {}).cricheroes;
       }
 
       function showToast() {
@@ -716,7 +682,7 @@
           }
         });
         if (controls) controls.hidden = !byTab[key].length;
-        hubBox.innerHTML = key === "upcoming" ? "" : hub(key, hubBase(), usePreview(key) && preview);
+        hubBox.innerHTML = key === "upcoming" ? "" : hub(key, hubBase());
         reveal(hubBox);
         fillDates();
         draw();
