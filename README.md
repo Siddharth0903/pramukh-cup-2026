@@ -48,23 +48,23 @@ copy of the OISCT 2025 site and was then redesigned.
 
 | File | What it holds |
 | --- | --- |
-| `index.html` | The frame only: top bar with the desktop links and the "More" menu, phone tab bar (five tabs, the last opens the "More" sheet), the "More" sheet, the empty match pop-up, and the `<script>` list. |
+| `index.html` | The frame only: top bar with the desktop links, phone tab bar (five tabs: Home, Schedule, Teams, Standings, Heroes), the empty match pop-up, and the `<script>` list. |
 | `css/site.css` | All styling. Tokens first, then the frame, shared pieces, one section per page, then "Site theme" (the look every page shares: background, frosted bars, cards, pill controls), and last the slab-numerals list. |
 | `data/tournament.js` | **All content**: tournament day facts, teams (zone, group, captain, colour, squad), schedule, standings, caps, sponsors. On the day, the admin page's saves lay over the schedule and caps (see "Match day updates"). |
-| `data/rules.js` | The wording of the Rules page. |
+| `data/rules.js` | The wording of the Rules page. Not loaded now (see "Rules, off for now"). |
 | `js/core.js` | Shared helpers (`Cup.esc`, `Cup.badge`, `Cup.banner`, `Cup.players`, `Cup.playerPicture`, `Cup.findTeam`, `Cup.isTBA`, `Cup.link`, pop-up helpers, image fallbacks). The CricHeroes frame helpers (`Cup.embed`, `Cup.hasEmbed`, `Cup.cricheroesLink`) are still here but no page uses them now. |
 | `js/avatars.js` | `Cup.avatar(seed, colour)`: draws the cartoon cricketer as inline SVG, in the team's jersey colour. `seed` picks the avatar; `Cup.avatarSeeds` in `js/core.js` gives each team the same set in its own scrambled order. |
 | `js/live.js` | Reads the match-day saves from the artifact's database and lays them over `Cup.data.schedule` and `Cup.data.caps`; does the saving when the separate admin page asks (see "Match day updates"). Loads right after `js/core.js`, before the pages. |
-| `js/schedule.js` | Schedule page: Past / Live / Upcoming tabs, search and group buttons; the CricHeroes card and score cards on Past and Live, and the temporary CricHeroes preview; the fixture rows of Upcoming (`Cup.fixtures.list`, `Cup.fixtures.status`, also used by team pages); the match pop-up; the scroll, tap and "Opening CricHeroes" motion. Rows and cards put the two teams side by side, "Team 1 v Team 2". |
+| `js/schedule.js` | Schedule page: Past / Live / Upcoming tabs, search and group buttons; the CricHeroes card and score cards on Past and Live; the fixture rows of Upcoming (`Cup.fixtures.list`, `Cup.fixtures.status`, also used by team pages); the match pop-up; the scroll, tap and "Opening CricHeroes" motion. Rows and cards put the two teams side by side, "Team 1 v Team 2". |
 | `js/home.js` | Home page: one full-screen stage around the crest (rings, countdown, date and venue) over the animated background; scrolling down shows About the tournament (with the motto) and BAPS Charities. Their wording is at the top of the file. No fixtures and no buttons to other pages (owner's request, Dec 2026). |
 | `js/ball.js` | The 3D cricket ball (`Cup.ball.mount`): one small WebGL shader, no library. Used by the loading screen. |
 | `js/loader.js` | The loading screen in `index.html`: the ball bounces while the crest and fonts load, then clears. Sets `Cup.ready`, which Home waits for before its entrance. |
 | `js/teams.js` | Teams page (only a card per team: cinematic banner, name and zone; the card opens the team) and each team's page (banner, facts, the player cards, the team's matches). |
 | `js/standings.js` | Standings: one card per group holding its points table (Pos, Team, M, W, L, Pts, NRR), worked out from the schedule's results, and the small CricHeroes card under them. `Cup.standings.leaders()` gives each group's leader (the admin artifact's copy of this file uses it for the final). |
-| `js/heroes.js` | Heroes page (under More): the Orange Cap and Purple Cap cards and the CricHeroes leaderboard card. |
-| `js/rules.js` | Rules page (under More, reads `data/rules.js`): search, jump chips, one card per section. |
+| `js/heroes.js` | Heroes page (the fifth tab): the Orange Cap and Purple Cap cards and the CricHeroes leaderboard card. |
+| `js/rules.js` | Rules page (reads `data/rules.js`): search, jump chips, one card per section. Not loaded now. |
 | `js/sponsors.js` | Sponsors page. Not loaded now. |
-| `js/app.js` | The router: picks the page from the address and marks the current link; the "More" menu (desktop) and sheet (phone); `Cup.refresh()`, which draws the open page again when saved data arrives. |
+| `js/app.js` | The router: picks the page from the address and marks the current link; `Cup.refresh()`, which draws the open page again when saved data arrives. |
 | `img/`, `fonts/`, icons | Logo (transparent PNG), default avatar, the captains' headshots (`img/captains/`), the three self-hosted fonts, favicon and app icons. |
 
 Scripts are ordinary (not modules) and load in the order listed in
@@ -73,8 +73,8 @@ Scripts are ordinary (not modules) and load in the order listed in
 ## Addresses
 
 The page shown follows the address: `#home` (or nothing), `#schedule`,
-`#teams`, `#team-3` (third team in the list), `#standings`, and under More
-`#heroes` and `#rules`. Any other
+`#teams`, `#team-3` (third team in the list), `#standings` and `#heroes`.
+Any other
 address leaves the page as it is (Home on a first visit). Use plain names
 only: letters, digits and hyphens. Links are
 ordinary `<a href="#schedule">`.
@@ -82,9 +82,10 @@ ordinary `<a href="#schedule">`.
 To add a page: create `js/<name>.js`, add its `<script>` line to `index.html`
 before `js/app.js`, add the name to `PAGES` in `js/app.js`, and add links with
 `data-nav="<name>"` in the top bar and the tab bar. The tab bar is full (five
-tabs): a new page goes in the "More" menu and sheet in `index.html`, with
-its name added to the two `data-nav-group` lists there so "More" lights up
-on it. A page that shows schedule or caps data gets drawn again when saved
+tabs): a sixth page needs a "More" menu again. Its styles are still in
+`css/site.css` (`.nav__more`, `.sheet-links`) and the menu's markup and
+script are in the site's history (December 2026, before Rules came off).
+A page that shows schedule or caps data gets drawn again when saved
 data arrives (`Cup.refresh` in `js/app.js`); add the name to `STATIC` there
 if it shows neither. While that redraw runs, `Cup.quietDraw` is true: skip
 entrance motion then.
@@ -128,18 +129,6 @@ go in through the admin page instead (see "Match day updates").
   without one gets "Find the scorecard", which opens the tournament's past
   or live matches. Tapping the rest of the card opens the match pop-up.
   Upcoming keeps the plain rows.
-- **CricHeroes preview** (temporary, owner's request, Dec 2026): until the
-  Pramukh Cup's own matches are played, `cricheroesPreview` fills Past and
-  Live with sample cards that link to matches of other tournaments on
-  CricHeroes, so the buttons can be tried. The page marks them "Preview",
-  shows no scores for them, and they do not open a pop-up. They switch
-  themselves off on the `until` date (`"2026-12-26"`), and in a tab as soon
-  as any Pramukh Cup match in it is Past or Live. `on: false`, or deleting
-  the block, switches them off sooner. `link` can point the big card at
-  another tournament while the preview shows; `""` keeps the Pramukh Cup's
-  own page. The sample matches were found by web search: CricHeroes blocks
-  automated reads, so they could not be checked as ongoing, and their
-  scores were not copied.
 - **Day facts** (date, hours, venue, address): `tournament` at the top of the
   file. Home counts down from them and shows the date and the start time
   only (the part of `hours` before "to"; the end time is not shown, owner's
@@ -221,7 +210,7 @@ go in through the admin page instead (see "Match day updates").
     API, it refuses automated reads, browsers do not let one site read
     another, and Claude's preview blocks frames from other sites. A small
     navy card under the tables opens the points table on CricHeroes.
-- **Heroes** (More > Heroes, owner's request, Dec 2026): the Orange Cap
+- **Heroes** (its own tab, owner's request, Dec 2026): the Orange Cap
   (most runs) and the Purple Cap (most wickets), from `caps.orange` and
   `caps.purple` in the data or the lists saved on the admin page, typed in
   from the tournament's Leaderboard on CricHeroes. Each shows its leader in a
@@ -239,21 +228,24 @@ go in through the admin page instead (see "Match day updates").
   `cricheroes` link shows on its score card, on its row on team pages and in
   its pop-up.
 - **Sponsors**: the `sponsors` list, `{ name, image }`. Not shown now.
-- **Rules** (More > Rules, back at the owner's request, Dec 2026, in the
-  site's theme): the wording is `data/rules.js` (sections of trusted HTML).
-  The page has a search field (it marks the words found and hides the rules
-  that do not match), an "Open all" button, a chip per section that jumps
-  to it, and a key for the `+2` / `-5` / free-hit pills. Each section is a
-  card that opens and closes; its icon is picked from its title in
-  `js/rules.js`.
+### Rules, off for now
+
+The owner asked for the Rules page to come off the site (Dec 2026), and
+Heroes took its place as the fifth tab. `js/rules.js`, `data/rules.js` and
+their styles stay in place. Its wording is still OISCT 2025's (see Known
+gaps). To bring it back: add `<script src="data/rules.js">` and
+`<script src="js/rules.js">` to `index.html` before `js/app.js`, add
+`"rules"` to `PAGES` and `STATIC` in `js/app.js`, and give it a link (the
+tab bar is full, see "Addresses"). The page has a search field, an "Open
+all" button, a chip per section that jumps to it, and a key for the `+2` /
+`-5` / free-hit pills.
 
 ### Sponsors, off for now
 
 The owner asked for the Sponsors page to come off the site (Dec 2026).
 `js/sponsors.js`, its styles in `css/site.css` and the `sponsors` list stay
 in place. To bring it back: add its `<script>` line to `index.html` before
-`js/app.js`, add its name to `PAGES` in `js/app.js`, and add it to the
-"More" menu and sheet (see "Addresses").
+`js/app.js`, add its name to `PAGES` in `js/app.js`, and give it a link (see "Addresses").
 
 ## Match day updates (the admin page)
 
@@ -318,10 +310,8 @@ Asked for by the owner: **professional and modest**, not flashy.
   Fixture rows and score cards put the two teams side by side with a small
   "v" between them (owner's request, Dec 2026); on phones each side shows
   its badge over its name.
-- "More" (owner's request, Dec 2026): a menu under the "More" link on
-  desktop, a sheet that slides up from the tab bar on phones. It holds
-  Heroes (with "Orange and Purple Cap" under it) and Rules (no line under
-  it, owner's request, Dec 2026).
+- Five tabs, the same on desktop and phones: Home, Schedule, Teams,
+  Standings, Heroes (owner's request, Dec 2026: Rules off, so no "More").
 - Past and Live motion: the CricHeroes card has a slowly turning ball seam
   and a light sweep now and then; score cards, rows and the card rise in,
   one after another, as they scroll into view; the CricHeroes buttons ripple
@@ -381,7 +371,7 @@ Asked for by the owner: **professional and modest**, not flashy.
 
 ## Decisions so far
 
-- No highlights / top moments section. A Heroes page under More holds the
+- No highlights / top moments section. A Heroes page holds the
   Orange and Purple Caps (owner's request, Dec 2026).
 - Home is one main element, the crest (owner's request, Dec 2026): no
   fixture preview and no "View the schedule" / "See the teams" buttons. The
@@ -398,9 +388,8 @@ Asked for by the owner: **professional and modest**, not flashy.
   same set for every team, each in its team colour, with no turbans. Never
   show "to be announced" on the Teams or team pages: placeholder cards
   instead. The search still finds a team by a captain's or player's name.
-- Four main pages: Home, Schedule, Teams, Standings, then "More" with
-  Heroes and Rules (owner's request, Dec 2026). Sponsors is off for
-  now.
+- Five pages: Home, Schedule, Teams, Standings and Heroes. Rules and
+  Sponsors are off for now (owner's request, Dec 2026).
 - No live-stream page. The Live tab shows any match marked `"Live"` with the
   score as entered.
 - Matches are scored on CricHeroes
@@ -424,9 +413,7 @@ Asked for by the owner: **professional and modest**, not flashy.
   "Sharad", "Dev", "Gunjan", "Ved"), and Pramukh Warriors lists both
   "Patel Harsh" and "Harsh Patel", which may be the same player. Kept as
   signed up until the organisers say otherwise.
-- The CricHeroes preview links to other tournaments' matches; switch it off
-  (or let its date do so) before the site is shared widely.
-- The Rules page is back, but its wording is still OISCT 2025's and
+- The Rules page (off for now) still has OISCT 2025's wording, which
   describes 8-a-side indoor play ("maximum of 8 players",
   the Impact Player rule for 8 v 9, "7 wickets (8 batsmen)"), but the
   organisers' schedule says 11 players per team. Needs the organisers' rules
