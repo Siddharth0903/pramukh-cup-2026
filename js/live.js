@@ -37,14 +37,13 @@
   var Cup = window.Cup;
   if (!Cup || !Cup.data) return;
 
-  /* The organisers' Firebase project: the web app settings from the Firebase
-     console (Project settings > Your apps). They are not secret: they only
-     say which project to talk to; the database's rules decide who may do
-     what. Empty: no live updates, the file's data only. */
+  /* The organisers' Firebase project, from the Firebase console's Project
+     settings > General: "Web API Key" and "Project ID". They are not
+     secret: they only say which project to talk to; the database's rules
+     decide who may do what. Empty: no live updates, the file's data only. */
   var FIREBASE = {
     apiKey: "",
     projectId: "",
-    appId: "",
   };
 
   var DOC = "live/state";

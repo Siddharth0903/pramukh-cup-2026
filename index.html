@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <!--
   PRAMUKH CUP 2026 - read README.md in this site's files before changing anything.
-  This file is only the frame: top bar, bottom tab bar, the "More" sheet
-  and the match pop-up.
+  This file is only the frame: top bar, bottom tab bar and the match pop-up.
   Each page is drawn by its own file in js/, from the content in data/.
 -->
 <html lang="en">
@@ -10,11 +9,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Pramukh Cup 2026</title>
-    <meta name="claude:search" content="Pramukh Cup 2026 is the website for a one-day Toronto cricket tournament. Visitors read the schedule under Past, Live and Upcoming tabs with the two teams side by side, browse ten team cards with cinematic name banners and open a team to see its player cards with cartoon cricketers in the team colour, check a points table for each of the two groups, and under More see the Orange Cap and Purple Cap leaders on a Heroes page and the playing rules. Scores, results and the Live tab update during the day for everyone viewing the site. Light navy and red pages with frosted cards; a 3D cricket ball bounces while it loads, and the home page is a full-screen stage around the crest with a countdown, then About and BAPS Charities.">
-    <meta name="description" content="Pramukh Cup 2026, Toronto Cricket Tournament: schedule, teams, standings, heroes and rules.">
+    <meta name="claude:search" content="Pramukh Cup 2026 is the website for a one-day Toronto cricket tournament. Visitors read the schedule under Past, Live and Upcoming tabs with the two teams side by side, browse ten team cards with cinematic name banners and open a team to see its player cards with cartoon cricketers in the team colour, check a points table for each of the two groups, and see the Orange Cap and Purple Cap leaders on a Heroes page. Past and Live link to the tournament's own scorecards on CricHeroes. Scores, results and the Live tab update during the day for everyone viewing the site. Light navy and red pages with frosted cards; a 3D cricket ball bounces while it loads, and the home page is a full-screen stage around the crest with a countdown, then About and BAPS Charities.">
+    <meta name="description" content="Pramukh Cup 2026, Toronto Cricket Tournament: schedule, teams, standings and heroes.">
     <meta name="theme-color" content="#ffffff">
     <meta property="og:title" content="Pramukh Cup 2026">
-    <meta property="og:description" content="Toronto Cricket Tournament: schedule, teams, standings, heroes and rules.">
+    <meta property="og:description" content="Toronto Cricket Tournament: schedule, teams, standings and heroes.">
     <meta property="og:image" content="og-image.jpg">
     <link rel="icon" href="favicon.ico">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -49,16 +48,7 @@
           <a href="#schedule" data-nav="schedule">Schedule</a>
           <a href="#teams" data-nav="teams">Teams</a>
           <a href="#standings" data-nav="standings">Standings</a>
-          <div class="nav__more">
-            <button type="button" id="more-button" data-nav-group="heroes rules" aria-expanded="false" aria-controls="more-menu">
-              More
-              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-            </button>
-            <div class="menu" id="more-menu" hidden>
-              <a href="#heroes" data-nav="heroes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4.5a4 4 0 0 1-8 0z"></path><path d="M8 6H5.5a3 3 0 0 0 3 3.2M16 6h2.5a3 3 0 0 1-3 3.2M12 12.5v3.5M8.5 20h7M9.5 16h5v4h-5z"></path></svg><span>Heroes<small>Orange and Purple Cap</small></span></a>
-              <a href="#rules" data-nav="rules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8.5L18 7v13.5H6z"></path><path d="M14.5 3.5V7H18M9 11h6M9 14.5h6M9 18h3.5"></path></svg><span>Rules</span></a>
-            </div>
-          </div>
+          <a href="#heroes" data-nav="heroes">Heroes</a>
         </nav>
       </div>
     </header>
@@ -92,27 +82,11 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4.5M19 20v-5.5"></path></svg>
         Standings
       </a>
-      <button type="button" id="more-tab" data-nav-group="heroes rules" aria-haspopup="dialog" aria-controls="more-sheet">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.4"></circle><circle cx="12" cy="12" r="1.4"></circle><circle cx="18.5" cy="12" r="1.4"></circle></svg>
-        More
-      </button>
+      <a href="#heroes" data-nav="heroes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4.5a4 4 0 0 1-8 0z"></path><path d="M8 6H5.5a3 3 0 0 0 3 3.2M16 6h2.5a3 3 0 0 1-3 3.2M12 12.5v3.5M8.5 20h7M9.5 16h5v4h-5z"></path></svg>
+        Heroes
+      </a>
     </nav>
-
-    <!-- ===================== "More" sheet (phones) ===================== -->
-    <dialog class="modal modal--sheet" id="more-sheet" aria-labelledby="more-sheet-title">
-      <div class="modal__box">
-        <div class="modal__head">
-          <h2 id="more-sheet-title">More</h2>
-          <button type="button" class="icon-button" data-close aria-label="Close">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
-          </button>
-        </div>
-        <ul class="sheet-links">
-          <li><a href="#heroes" data-nav="heroes"><span class="sheet-link__icon sheet-link__icon--heroes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4.5a4 4 0 0 1-8 0z"></path><path d="M8 6H5.5a3 3 0 0 0 3 3.2M16 6h2.5a3 3 0 0 1-3 3.2M12 12.5v3.5M8.5 20h7M9.5 16h5v4h-5z"></path></svg></span><span class="sheet-link__text">Heroes<small>Orange Cap and Purple Cap leaders</small></span><svg class="sheet-link__go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"></path></svg></a></li>
-          <li><a href="#rules" data-nav="rules"><span class="sheet-link__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8.5L18 7v13.5H6z"></path><path d="M14.5 3.5V7H18M9 11h6M9 14.5h6M9 18h3.5"></path></svg></span><span class="sheet-link__text">Rules</span><svg class="sheet-link__go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"></path></svg></a></li>
-        </ul>
-      </div>
-    </dialog>
 
     <!-- ===================== Match details (filled by js/schedule.js) ===================== -->
     <dialog class="modal" id="match-dialog" aria-labelledby="match-dialog-title">
@@ -124,7 +98,6 @@
          Sponsors are off the site for now (owner's request, Dec 2026); its file
          stays in place, see README.md to bring it back. -->
     <script src="data/tournament.js"></script>
-    <script src="data/rules.js"></script>
     <script src="js/core.js"></script>
     <script src="js/live.js"></script>
     <script src="js/avatars.js"></script>
@@ -135,7 +108,6 @@
     <script src="js/teams.js"></script>
     <script src="js/standings.js"></script>
     <script src="js/heroes.js"></script>
-    <script src="js/rules.js"></script>
     <script src="js/app.js"></script>
   </body>
 </html>

@@ -238,45 +238,6 @@ window.CUP_DATA = {
   ],
 
   /* ------------------------------------------------------------------------
-     CRICHEROES PREVIEW - TEMPORARY (owner's request, Dec 2026)
-     Until Pramukh Cup matches are played, the Past and Live tabs show these
-     sample cards so the CricHeroes buttons can be tried. Each one links to a
-     real match of ANOTHER tournament on CricHeroes. The page marks them
-     "Preview" and shows no scores for them.
-
-     They switch themselves off:
-       - on the "until" date (written YYYY-MM-DD), and
-       - in a tab as soon as any Pramukh Cup match in it is Past or Live.
-     To switch them off sooner, set on: false (or delete this block).
-
-     link        - the tournament the big CricHeroes card opens while the
-                   preview shows. Leave "" to keep the Pramukh Cup's own
-                   page (tournament.cricheroes above).
-     past, live  - sample cards: { series, team1, team2, cricheroes }.
-                   series is the other tournament's name, shown on the card.
-                   cricheroes is that match's link on CricHeroes.
-     ------------------------------------------------------------------------ */
-  cricheroesPreview: {
-    on: true,
-    until: "2026-12-26",
-    link: "",
-    past: [
-      { series: "Vibrance Premier League 2026", team1: "Dashing Capitals", team2: "Royal Challengers",
-        cricheroes: "https://cricheroes.com/scorecard/26277306/vibrance-premier-league-2026-mens/dashing-capitals-vs-royal-challengers/summary" },
-      { series: "CCL 2026", team1: "Fine Legs", team2: "The Boys",
-        cricheroes: "https://cricheroes.com/scorecard/25429469/ccl-2026/fine-legs-vs-the-boys/summary" },
-      { series: "Augmented Premier League 2026", team1: "Meta Mavericks", team2: "Fearless Phoenix",
-        cricheroes: "https://cricheroes.com/scorecard/22936700/augmented-premier-league-2026/meta-mavericks-vs-fearless-phoenix/scorecard" },
-      { series: "Smart Cricket Premier League 2026", team1: "Pimpri Eagle Changers", team2: "Maharashtra Cricket King",
-        cricheroes: "https://cricheroes.com/scorecard/22609811/smart-cricket-premier-league-2026/pimpri-eagle-changers-vs-maharashtra-cricket-king/scorecard" },
-    ],
-    live: [
-      { series: "Abhanpur Junior Premier League", team1: "Bajrang Blasters", team2: "Apex Titans",
-        cricheroes: "https://cricheroes.com/scorecard/26687857/abhanpur-junior-premier-league-season-01-/bajrang-blasters-vs-apex-titans/live" },
-    ],
-  },
-
-  /* ------------------------------------------------------------------------
      STANDINGS - nothing to do here normally. The Standings page works each
      group's points table out from the SCHEDULE above: every group match
      marked "Past" counts, using its scores (score1, score2) for the net run
