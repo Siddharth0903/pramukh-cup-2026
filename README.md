@@ -29,6 +29,8 @@ copy of the OISCT 2025 site and was then redesigned.
 4. **Do not rename or move files.** Adding files is fine.
 5. **Check phone and desktop.** The layout switches at 768px: bottom tab bar
    below, links in the top bar above. Nothing may scroll sideways at 320px.
+   Check the admin artifact too (see "Match day updates") if you touch the
+   schedule, the caps, the teams or `js/live.js`.
 6. If you change how something works, update this file in the same publish.
 
 ## How to publish a change (Claude artifact tools)
@@ -46,22 +48,24 @@ copy of the OISCT 2025 site and was then redesigned.
 
 | File | What it holds |
 | --- | --- |
-| `index.html` | The frame only: top bar, desktop links, phone tab bar (four tabs), the empty match pop-up, and the `<script>` list. |
+| `index.html` | The frame only: top bar with the desktop links and the "More" menu, phone tab bar (five tabs, the last opens the "More" sheet), the "More" sheet, the empty match pop-up, and the `<script>` list. |
 | `css/site.css` | All styling. Tokens first, then the frame, shared pieces, one section per page, then "Site theme" (the look every page shares: background, frosted bars, cards, pill controls), and last the slab-numerals list. |
-| `data/tournament.js` | **All content**: tournament day facts, teams (zone, group, captain, colour, squad), schedule, standings, sponsors. |
-| `data/rules.js` | The wording of the Rules page. Not loaded now (see "Rules and Sponsors, off for now"). |
+| `data/tournament.js` | **All content**: tournament day facts, teams (zone, group, captain, colour, squad), schedule, standings, caps, sponsors. On the day, the admin page's saves lay over the schedule and caps (see "Match day updates"). |
+| `data/rules.js` | The wording of the Rules page. |
 | `js/core.js` | Shared helpers (`Cup.esc`, `Cup.badge`, `Cup.banner`, `Cup.players`, `Cup.playerPicture`, `Cup.findTeam`, `Cup.isTBA`, `Cup.link`, pop-up helpers, image fallbacks). The CricHeroes frame helpers (`Cup.embed`, `Cup.hasEmbed`, `Cup.cricheroesLink`) are still here but no page uses them now. |
 | `js/avatars.js` | `Cup.avatar(seed, colour)`: draws the cartoon cricketer as inline SVG, in the team's jersey colour. `seed` picks the avatar; `Cup.avatarSeeds` in `js/core.js` gives each team the same set in its own scrambled order. |
-| `js/schedule.js` | Schedule page: Past / Live / Upcoming tabs, search and group buttons, the rows by date, and nothing else; the fixture rows (`Cup.fixtures.list`, `Cup.fixtures.status`, also used by team pages) and the match pop-up. |
+| `js/live.js` | Reads the match-day saves from the artifact's database and lays them over `Cup.data.schedule` and `Cup.data.caps`; does the saving when the separate admin page asks (see "Match day updates"). Loads right after `js/core.js`, before the pages. |
+| `js/schedule.js` | Schedule page: Past / Live / Upcoming tabs, search and group buttons; the CricHeroes card and score cards on Past and Live, and the temporary CricHeroes preview; the fixture rows of Upcoming (`Cup.fixtures.list`, `Cup.fixtures.status`, also used by team pages); the match pop-up; the scroll, tap and "Opening CricHeroes" motion. Rows and cards put the two teams side by side, "Team 1 v Team 2". |
 | `js/home.js` | Home page: one full-screen stage around the crest (rings, countdown, date and venue) over the animated background; scrolling down shows About the tournament (with the motto) and BAPS Charities. Their wording is at the top of the file. No fixtures and no buttons to other pages (owner's request, Dec 2026). |
 | `js/ball.js` | The 3D cricket ball (`Cup.ball.mount`): one small WebGL shader, no library. Used by the loading screen. |
 | `js/loader.js` | The loading screen in `index.html`: the ball bounces while the crest and fonts load, then clears. Sets `Cup.ready`, which Home waits for before its entrance. |
 | `js/teams.js` | Teams page (only a card per team: cinematic banner, name and zone; the card opens the team) and each team's page (banner, facts, the player cards, the team's matches). |
-| `js/standings.js` | Standings: one card per group holding its points table (Pos, Team, M, W, L, Pts, NRR), and nothing else. |
-| `js/rules.js` | Rules page (reads `data/rules.js`). Not loaded now. |
+| `js/standings.js` | Standings: one card per group holding its points table (Pos, Team, M, W, L, Pts, NRR), worked out from the schedule's results, and the small CricHeroes card under them. `Cup.standings.leaders()` gives each group's leader (the admin artifact's copy of this file uses it for the final). |
+| `js/heroes.js` | Heroes page (under More): the Orange Cap and Purple Cap cards and the CricHeroes leaderboard card. |
+| `js/rules.js` | Rules page (under More, reads `data/rules.js`): search, jump chips, one card per section. |
 | `js/sponsors.js` | Sponsors page. Not loaded now. |
-| `js/app.js` | The router: picks the page from the address and marks the current link. |
-| `img/`, `fonts/`, icons | Logo (transparent PNG), default avatar, the three self-hosted fonts, favicon and app icons. |
+| `js/app.js` | The router: picks the page from the address and marks the current link; the "More" menu (desktop) and sheet (phone); `Cup.refresh()`, which draws the open page again when saved data arrives. |
+| `img/`, `fonts/`, icons | Logo (transparent PNG), default avatar, the captains' headshots (`img/captains/`), the three self-hosted fonts, favicon and app icons. |
 
 Scripts are ordinary (not modules) and load in the order listed in
 `index.html`. Each page file sets `Cup.pages.<name> = { render(root, param) }`.
@@ -69,19 +73,26 @@ Scripts are ordinary (not modules) and load in the order listed in
 ## Addresses
 
 The page shown follows the address: `#home` (or nothing), `#schedule`,
-`#teams`, `#team-3` (third team in the list), `#standings`. Any other
+`#teams`, `#team-3` (third team in the list), `#standings`, and under More
+`#heroes` and `#rules`. Any other
 address leaves the page as it is (Home on a first visit). Use plain names
 only: letters, digits and hyphens. Links are
 ordinary `<a href="#schedule">`.
 
 To add a page: create `js/<name>.js`, add its `<script>` line to `index.html`
 before `js/app.js`, add the name to `PAGES` in `js/app.js`, and add links with
-`data-nav="<name>"` in the top bar and the tab bar (widen the tab bar's
-grid in `css/site.css` for a fifth tab).
+`data-nav="<name>"` in the top bar and the tab bar. The tab bar is full (five
+tabs): a new page goes in the "More" menu and sheet in `index.html`, with
+its name added to the two `data-nav-group` lists there so "More" lights up
+on it. A page that shows schedule or caps data gets drawn again when saved
+data arrives (`Cup.refresh` in `js/app.js`); add the name to `STATIC` there
+if it shows neither. While that redraw runs, `Cup.quietDraw` is true: skip
+entrance motion then.
 
 ## Common changes
 
-All of these are edits to `data/tournament.js` only.
+All of these are edits to `data/tournament.js` only. On match day, results
+go in through the admin page instead (see "Match day updates").
 
 - **Schedule**: one line per entry in `schedule`, in playing order.
   A match is `{ series, group, team1, team2, matchDate, matchTime, location,
@@ -95,15 +106,40 @@ All of these are edits to `data/tournament.js` only.
   `score1` / `score2` (e.g. `"142/6 (20)"`) and `result` show on Live and Past.
   `cricheroes` is the match's full `https://cricheroes.com/...` address,
   never the app's `chshare.link` share link (see "CricHeroes integration"
-  under Known gaps); Past rows
-  link to its scorecard, Live rows to its live score. Within a tab, matches
+  under Known gaps). Within a tab, matches
   group under a heading per `matchDate`, and the date filter appears once that
   tab has more than one date. Past lists the latest result first. The page
   opens on Live when a match is live, otherwise on Upcoming. The group
   buttons (All / Group A / Group B) and the search (team or zone) filter the
-  open tab; events only show while nothing is filtered. The page shows no
-  match counts, no CricHeroes link or frames and no when/where/format box
-  (owner's request, Dec 2026); a tab with no rows says so in one line.
+  open tab; events only show while nothing is filtered. Until the visitor
+  picks a tab, the page picks again whenever saved data arrives, so a match
+  started from the admin page opens the Live tab. The page shows no
+  match counts, no CricHeroes frames and no when/where/format box
+  (owner's request, Dec 2026); a tab with no matches says so in one line.
+- **Past and Live (CricHeroes)** (owner's request, Dec 2026): both tabs open
+  with a navy CricHeroes card whose button opens the tournament's past or
+  live matches on CricHeroes (`tournament.cricheroes` plus
+  `/matches/past-matches` or `/matches/live-matches`; with `cricheroes` set
+  to `""` the card does not show). Each match is a score card: the two teams
+  with their scores, a red "Won" tag on the side named in `result`
+  ("<team> won ..."), the result, and a button at the bottom: "Scorecard"
+  on Past, "Live score" on Live (red, with a red bar running along the
+  card's top). The button opens the match's own `cricheroes` link; a match
+  without one gets "Find the scorecard", which opens the tournament's past
+  or live matches. Tapping the rest of the card opens the match pop-up.
+  Upcoming keeps the plain rows.
+- **CricHeroes preview** (temporary, owner's request, Dec 2026): until the
+  Pramukh Cup's own matches are played, `cricheroesPreview` fills Past and
+  Live with sample cards that link to matches of other tournaments on
+  CricHeroes, so the buttons can be tried. The page marks them "Preview",
+  shows no scores for them, and they do not open a pop-up. They switch
+  themselves off on the `until` date (`"2026-12-26"`), and in a tab as soon
+  as any Pramukh Cup match in it is Past or Live. `on: false`, or deleting
+  the block, switches them off sooner. `link` can point the big card at
+  another tournament while the preview shows; `""` keeps the Pramukh Cup's
+  own page. The sample matches were found by web search: CricHeroes blocks
+  automated reads, so they could not be checked as ongoing, and their
+  scores were not copied.
 - **Day facts** (date, hours, venue, address): `tournament` at the top of the
   file. Home counts down from them and shows the date and the start time
   only (the part of `hours` before "to"; the end time is not shown, owner's
@@ -115,47 +151,151 @@ All of these are edits to `data/tournament.js` only.
   Renaming a team means renaming it in `schedule` and `standings` too.
 - **Player names**: each team's `players` list, captain first. A player is a
   name in quotes, or `{ name: "Full Name", photo: "img/players/x.jpg" }`
-  once there is a photo. **Only the captains are real; every other name is a
-  sample name** until the owner sends the squads. The team pages no longer
-  say so (owner's request, Dec 2026); `squadNote` in `tournament` is kept in
-  the data but not shown.
+  once there is a photo. The captain's entry must be spelt exactly like
+  `captainName`, or the captain shows twice. The squads are the real ones,
+  from the organisers' sign-up sheet "Pramukh Cup 2026- Players" (Dec 2026),
+  matched to teams by the sheet's mandal / captain column. Names are as
+  signed up, with all-lower-case or all-capital names put in normal
+  capitals; "Pankajpatel" was written "Pankaj Patel", one repeated
+  "Yash Brahmbhatt" (Keshav Kings) was dropped, and Keshav Kings' captain
+  (signed up as "Tarangkumar Patel") is listed as "Tarang Patel", as in
+  `captainName`. The captain of Pragji Veers is spelt "Rajiv Tarsarya", as
+  on the sheet (it was "Tarsanya" from the schedule PDF). Squads have 11 to
+  14 players; the team page no longer shows a squad count (owner's request,
+  Dec 2026). The old `squadNote` is gone.
 - **Player pictures**: a photo if set. Otherwise a cartoon cricketer whose
   jersey is the team's `jerseyColor` (the colour of its banner). Every team
-  uses the same set of avatars, but in its own scrambled order, and no two
-  captains share one (owner's request, Dec 2026; before, every captain got
-  the same helmet avatar). `Cup.avatarSeeds` in `js/core.js` works the
-  order out from the team's name and place in the list, so it never changes
-  between visits. No turbans (owner's request).
+  uses the same set of avatars, but in its own scrambled order (owner's
+  request, Dec 2026; before, every captain got the same helmet avatar):
+  every captain gets a different avatar, never the wicket keeper (keeper
+  gloves), and the three cards after the captain also differ from every
+  other team's at the same places. `Cup.avatarSeeds` in `js/core.js` works
+  the order out from the team's name and place in the list, so it never
+  changes between visits; `Cup.avatarIsKeeper` in `js/avatars.js` tells it
+  which avatars are keepers (keep it in step with how `Cup.avatar` picks the
+  head and prop). No turbans (owner's request). Every avatar has the same
+  warm, light-brown skin tone (`SKIN` in `js/avatars.js`, owner's request,
+  Dec 2026); hair, expression, headwear and props still vary.
   `cartoonAvatars: false` on a team shows a plain head-and-shoulders
   placeholder in its colour instead. A team with an empty `players` list
   still shows 11 placeholder cards on its page (the captain first, if
   `captainName` is set): the team page never says "to be announced".
+- **Captain headshots** (owner's request, Dec 2026): each team's
+  `profileImage` is its captain's photo in `img/captains/<team>.jpg`
+  (square, 400 x 400, cropped around the face from the photos the owner
+  sent). It takes the place of the team's lettered circle in the schedule
+  (rows, score cards, the match pop-up) and the standings, ringed in the team
+  colour. The captain's entry in `players` points to the same photo, so their
+  card on the team page and in the pop-up's squad matches. Heroes keeps the
+  lettered circle beside each player (`Cup.badge(team, true)`), because a
+  captain's face there would read as that player's photo. Tapo Murti Central
+  has no photo yet (captain Utkarsh Patel) and keeps its circle: add
+  `img/captains/tapo-murti-central.jpg` and set both fields to show it. A
+  photo that fails to load falls back to the circle.
 - **Team wallpapers**: set `wallpaper` on the team to an image added to the
   site (for example `img/teams/pragji-veers.jpg`, 3:1, about 1500 x 500) or a
   full https link. Empty means the cinematic title card: the group and the
   team name in Cinzel on the team's `jerseyColor` (the team page's big banner
   also shows the zone). Under every banner the card shows the team name and,
   smaller, the zone.
-- **Standings**: the numbers in `standings` (copy them from the CricHeroes
-  points table). Each group gets its own table (group comes from the team),
-  with nothing else on the page: no notice, no CricHeroes table, link or
-  wording (owner's request, Dec 2026). Sorting (points, then NRR) and the
-  leader mark are automatic once any team in that group has played.
-- **CricHeroes**: `tournament.cricheroes` and `tournament.cricheroesEmbed`
-  are still in the data, but no page shows the tournament link or the frames
-  now (owner's request, Dec 2026). A match's own `cricheroes` link still
-  shows on its Past or Live row and in its pop-up.
+- **Standings**: only the points tables (the Points table / Caps switch
+  came off, owner's request, Dec 2026; the caps moved to Heroes).
+  - **Points table**: worked out from the results, nothing to type. Every
+    group match on the Schedule marked `"Past"` counts: its result names the
+    winner ("<team> won ...", "Match tied", "No result"; without a result,
+    the higher score wins), and its two scores give the net run rate. A side
+    that is all out ("64/10 (9.1)" or "64 all out (9.1)") counts its full
+    overs, as CricHeroes does; a no result counts for points but not for the
+    net run rate. Points: `tournament.pointsForWin` (2) and
+    `tournament.pointsForTie` (1, also for a no result); overs:
+    `tournament.oversPerSide` (10). Each group gets its own table, sorted by
+    points, then net run rate, then wins, with the leader marked once any
+    team in that group has played, and each team's results so far as small
+    W / L / T / N dots under its name. The table headers and numbers are
+    centred, so "Pos" and "Team" read as two words (owner's request).
+    The `standings` list in the data stays at 0. Typing numbers there (for
+    example copied from CricHeroes' table) makes the page show them as
+    typed instead, as soon as any team has `match` above 0; set them back
+    to 0 to go back to the worked-out tables.
+    CricHeroes itself cannot be shown or read by the site: it has no public
+    API, it refuses automated reads, browsers do not let one site read
+    another, and Claude's preview blocks frames from other sites. A small
+    navy card under the tables opens the points table on CricHeroes.
+- **Heroes** (More > Heroes, owner's request, Dec 2026): the Orange Cap
+  (most runs) and the Purple Cap (most wickets), from `caps.orange` and
+  `caps.purple` in the data or the lists saved on the admin page, typed in
+  from the tournament's Leaderboard on CricHeroes. Each shows its leader in a
+  big card (orange or purple, with a cricket cap that drops in): their avatar
+  from their team's squad (if the name is spelt as in the players list),
+  team, "in N matches" and strike rate (from `balls`) or economy (from
+  `overs` and `runs`) when given, and the number, which counts up as the
+  page opens. The next four follow in a list. Ties sort by strike rate
+  (Orange) or economy (Purple). With nothing typed in, each card says the
+  leader shows after the first match. A small card under them opens the
+  full leaderboard on CricHeroes.
+- **CricHeroes**: `tournament.cricheroes` feeds the CricHeroes card on Past
+  and Live (above). `tournament.cricheroesEmbed` is still in the data, but
+  no page shows the frames now (owner's request, Dec 2026). A match's own
+  `cricheroes` link shows on its score card, on its row on team pages and in
+  its pop-up.
 - **Sponsors**: the `sponsors` list, `{ name, image }`. Not shown now.
-- **Rules wording**: `data/rules.js`. Not shown now.
+- **Rules** (More > Rules, back at the owner's request, Dec 2026, in the
+  site's theme): the wording is `data/rules.js` (sections of trusted HTML).
+  The page has a search field (it marks the words found and hides the rules
+  that do not match), an "Open all" button, a chip per section that jumps
+  to it, and a key for the `+2` / `-5` / free-hit pills. Each section is a
+  card that opens and closes; its icon is picked from its title in
+  `js/rules.js`.
 
-### Rules and Sponsors, off for now
+### Sponsors, off for now
 
-The owner asked for the Rules and Sponsors pages and the "More" menu to come
-off the site (Dec 2026). Their files (`js/rules.js`, `js/sponsors.js`,
-`data/rules.js`), their styles in `css/site.css` and the `sponsors` list
-stay in place. To bring a page back: add its `<script>` line(s) to
-`index.html` before `js/app.js`, add its name to `PAGES` in `js/app.js`,
-and add links (see "Addresses").
+The owner asked for the Sponsors page to come off the site (Dec 2026).
+`js/sponsors.js`, its styles in `css/site.css` and the `sponsors` list stay
+in place. To bring it back: add its `<script>` line to `index.html` before
+`js/app.js`, add its name to `PAGES` in `js/app.js`, and add it to the
+"More" menu and sheet (see "Addresses").
+
+## Match day updates (the admin page)
+
+Asked for by the owner (Dec 2026) so results can be moved on during the
+day without editing files, and kept off this site (owner's request,
+Dec 2026): visitors see no link, page or wording about it, and `#admin`
+leads nowhere. The admin page is a **separate, private artifact**,
+"Pramukh Cup Admin" (slug `ea6f0f6f-617b-4422-80d1-62609a8fc0ba`), with its own README. Work on
+it there.
+
+- **How it saves**: the admin page shows this site inside itself (a live
+  embed, "What visitors see") and passes it each change as the embed's
+  input. `js/live.js` here checks the PIN, saves to this artifact's
+  database with the viewer's own access, and answers with `embed.emit()`
+  (the protocol is described in `js/live.js`, "The organisers' page").
+  Nothing happens unless the admin page embeds the site. So the admin page
+  works only on claude.ai, signed in, with this site in its page.
+- **PIN**: 6 digits, known to the owner; it is never written down in the
+  files. `PIN_HASH` in `js/live.js` here and in the admin artifact's
+  `js/admin.js` hold the SHA-256 of `"pramukh-cup-admin:" + PIN`. To change
+  the PIN, change both.
+- **Who can really save**: this artifact's database rule
+  `{ path: "", read: "view", write: "admin" }`, declared with the artifact
+  (not in a file), with `user: {}`. Only the owner and the artifact's
+  Editors can write, whatever page asks.
+- **Where it is kept** (`js/live.js`): collection `matches`, one document
+  per changed entry, keyed from its `series` or `title` ("Match 3" is
+  `match-3`, "Final" `final`, "Opening ceremony" `opening-ceremony`), with
+  only the fields that differ from the file (`status`, `score1`, `score2`,
+  `result`, `cricheroes`, `team1`, `team2`) and `at`. Collection `heroes`,
+  documents `orange` and `purple`, `{ rows, at }`. Renaming a match's
+  `series` in the file changes its key, so its saved changes stop showing
+  (Reset first, or save it again after).
+- **Who sees it**: every visitor signed in to claude.ai sees saved changes
+  within seconds, on every page (the open page draws again without moving).
+  A visitor who is signed out, or the site on another host, sees the file
+  only. After the day, copy the final results into `data/tournament.js`
+  if the site is to move to a normal host.
+- The admin artifact has its own copies of `data/tournament.js`,
+  `js/core.js`, `js/standings.js` and `css/site.css`, but takes the
+  schedule, teams and caps from this site's answers, so editing
+  `data/tournament.js` here is enough.
 
 A typo in `data/tournament.js` (missing comma or quote) blanks the site with a
 "tournament data could not be loaded" message. Check the syntax before publishing.
@@ -175,7 +315,20 @@ Asked for by the owner: **professional and modest**, not flashy.
   single accent and only marks the current page, a match that is live now
   (a small dot), plus penalties and errors.
 - The Schedule tabs are a pill track; a navy pill slides to the open tab.
-  On phones a fixture row stacks the two sides, badge over badge.
+  Fixture rows and score cards put the two teams side by side with a small
+  "v" between them (owner's request, Dec 2026); on phones each side shows
+  its badge over its name.
+- "More" (owner's request, Dec 2026): a menu under the "More" link on
+  desktop, a sheet that slides up from the tab bar on phones. It holds
+  Heroes (with "Orange and Purple Cap" under it) and Rules (no line under
+  it, owner's request, Dec 2026).
+- Past and Live motion: the CricHeroes card has a slowly turning ball seam
+  and a light sweep now and then; score cards, rows and the card rise in,
+  one after another, as they scroll into view; the CricHeroes buttons ripple
+  from the point pressed and shrink a little while pressed, and their arrow
+  slips out through the corner on hover; live dots pulse. Pressing any
+  CricHeroes button shows "Opening CricHeroes in a new tab" for a moment.
+  With reduced motion none of it moves; the note still shows.
 - Type: Zilla Slab for titles (it echoes the crest lettering), Libre Franklin
   for everything else, and Cinzel only for the team names on team banners
   (asked for by the owner as a "cinematic" placeholder until banner images
@@ -228,7 +381,8 @@ Asked for by the owner: **professional and modest**, not flashy.
 
 ## Decisions so far
 
-- No highlights / top moments section. No Heroes page.
+- No highlights / top moments section. A Heroes page under More holds the
+  Orange and Purple Caps (owner's request, Dec 2026).
 - Home is one main element, the crest (owner's request, Dec 2026): no
   fixture preview and no "View the schedule" / "See the teams" buttons. The
   tab bar and top bar lead to the other pages. About the tournament and BAPS
@@ -237,30 +391,43 @@ Asked for by the owner: **professional and modest**, not flashy.
 - Schedule has Past / Live / Upcoming tabs again (owner's request, Dec 2026),
   set by each match's `status`. This replaced the earlier single list.
 - Ten real teams in two groups of five, with zones and captains from the
-  organisers' schedule PDF. Other player names are sample names (asked for
-  by the owner) until the real squads arrive. Banner images come later.
+  organisers' schedule PDF. Real squads from the organisers' player sign-up
+  sheet (Dec 2026). Banner images come later.
 - Teams page: team cards only; tapping a card opens the team and its player
   cards (owner's request, Dec 2026). All teams get the cartoon avatars, the
   same set for every team, each in its team colour, with no turbans. Never
   show "to be announced" on the Teams or team pages: placeholder cards
   instead. The search still finds a team by a captain's or player's name.
-- Four pages: Home, Schedule, Teams, Standings. Rules, Sponsors and the
-  "More" menu are off the site for now (owner's request, Dec 2026).
+- Four main pages: Home, Schedule, Teams, Standings, then "More" with
+  Heroes and Rules (owner's request, Dec 2026). Sponsors is off for
+  now.
 - No live-stream page. The Live tab shows any match marked `"Live"` with the
   score as entered.
 - Matches are scored on CricHeroes
   (tournament 2321093, https://chshare.link/tournament/kCk7e7). The site
   showed CricHeroes' pages in frames for a while; the owner then asked for
   them, the tournament link and the CricHeroes wording to come off Schedule
-  and Standings (Dec 2026). Scores and standings are entered by hand in
-  `data/tournament.js`.
+  and Standings (Dec 2026). Later the owner asked for Past and Live to link
+  to CricHeroes again, as cards with a scorecard button on each match (see
+  "Past and Live (CricHeroes)"). Scores are entered by hand: on the admin
+  page on the day, or in `data/tournament.js`. Standings work themselves
+  out from them.
 - OISCT branding replaced everywhere with the Pramukh Cup crest.
-- No visitor tracking and no database: the site is static.
+- No visitor tracking. The only database is the match day saves (see
+  "Match day updates"); everything else is static.
+- The admin page is a separate private artifact, not part of this site
+  (owner's request, Dec 2026).
 
 ## Known gaps
 
-- Squads: only captains are real names so far; the rest are samples.
-- Rules still describe 8-a-side (OISCT 2025 wording: "maximum of 8 players",
+- Squads: a few players signed up with a first name only (for example
+  "Sharad", "Dev", "Gunjan", "Ved"), and Pramukh Warriors lists both
+  "Patel Harsh" and "Harsh Patel", which may be the same player. Kept as
+  signed up until the organisers say otherwise.
+- The CricHeroes preview links to other tournaments' matches; switch it off
+  (or let its date do so) before the site is shared widely.
+- The Rules page is back, but its wording is still OISCT 2025's and
+  describes 8-a-side indoor play ("maximum of 8 players",
   the Impact Player rule for 8 v 9, "7 wickets (8 batsmen)"), but the
   organisers' schedule says 11 players per team. Needs the organisers' rules
   for 11-a-side before `data/rules.js` is changed.
@@ -289,8 +456,8 @@ Asked for by the owner: **professional and modest**, not flashy.
     this tournament. The `standings` address (`/point-table`) is a guess
     based on the main site's address. Check both on the real web address; if
     a frame shows an error, set it to `""` or ask CricHeroes for embed codes.
-  - Single-match scorecards cannot be embedded; Past and Live rows link to
-    them instead (each match's `cricheroes` link).
+  - Single-match scorecards cannot be embedded; Past and Live score cards
+    link to them instead (each match's `cricheroes` link).
   - Share links redirect phones away from the web page (checked 19 Dec
     2026). The app's Share button gives `https://chshare.link/...` links.
     Their page sends desktops to the cricheroes.com address it wraps, but
@@ -309,4 +476,7 @@ Asked for by the owner: **professional and modest**, not flashy.
 ## Putting it on a normal web host
 
 Copy every file as it is to any static host (Netlify, GitHub Pages, and so
-on). No build command; the publish folder is the site root.
+on). No build command; the publish folder is the site root. The admin page's
+saves live in the artifact's database on claude.ai and do not come along:
+on another host the site shows `data/tournament.js` only, and the admin
+page cannot reach it.

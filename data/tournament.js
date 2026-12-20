@@ -19,7 +19,8 @@ window.CUP_DATA = {
     subtitle: "Toronto Cricket Tournament",
     motto: "Samp, Suhradbhav, Ekta",
     // The tournament's page on CricHeroes, where every match is scored.
-    // Linked from the Schedule and Standings pages. Leave "" to hide the links.
+    // The big card on the Schedule page's Past and Live tabs opens its past
+    // or live matches. Leave "" to hide that card.
     cricheroes: "https://cricheroes.com/tournament/2321093/Pramukh-Cup-2026--Outdoor-Cricket-Tournament",
     // CricHeroes' embed pages, shown inside the site and kept up to date by
     // CricHeroes itself. They appear when the site is on its own web address
@@ -52,7 +53,12 @@ window.CUP_DATA = {
       "11 players per team",
       "The 2 group winners meet in the final",
     ],
-    squadNote: "Captains are from the organisers' list. Other player names are samples until the squads are announced.",
+    // Used by the Standings page to work the points tables out from the
+    // results: overs per side (a side that is all out counts all of them in
+    // the net run rate) and points for a win and for a tie or no result.
+    oversPerSide: 10,
+    pointsForWin: 2,
+    pointsForTie: 1,
     note: "Be ready well prior to your game. Practice nets are available for limited use. Games may start early if previous matches finish ahead of schedule.",
   },
 
@@ -69,8 +75,11 @@ window.CUP_DATA = {
      wallpaper    - banner image for the team (3:1, about 1500 x 500), for
                     example "img/teams/pragji-veers.jpg". Leave "" to show
                     the team name in the cinematic title lettering.
-     profileImage - small round badge in the schedule and standings.
-                    Leave "" for the lettered badge.
+     profileImage - the captain's headshot, square, in img/captains/. It
+                    takes the place of the team's lettered circle in the
+                    schedule and the standings. Leave "" for the lettered
+                    circle. Give the captain's entry in players the same
+                    photo (see below) so their player card matches.
      cartoonAvatars - leave out. Every team's players get the same set of
                     cartoon cricketer avatars, each in the team's
                     jerseyColor. Add cartoonAvatars: false to a team to show
@@ -78,82 +87,91 @@ window.CUP_DATA = {
      players      - the squad, captain first. Each player is a name in
                     quotes. To add a photo, write the player as
                     { name: "Full Name", photo: "img/players/full-name.jpg" }
-                    !! Only the captains are real. Every other name is a
-                    sample name until the squads are announced. !!
+                    The captain's entry must be spelt exactly like
+                    captainName, or the captain is shown twice.
+                    Squads are from the organisers' player sign-up sheet
+                    ("Pramukh Cup 2026- Players", Dec 2026). Names are as
+                    signed up, with capital letters tidied; a few players
+                    gave a first name only.
      ------------------------------------------------------------------------ */
   teams: [
     /* ----- Group A ----- */
     {
       teamName: "Pragji Veers", zone: "Brampton East 1", group: "A",
-      captainName: "Rajiv Tarsanya", jerseyColor: "#0b3a75", wallpaper: "", profileImage: "",
-      players: ["Rajiv Tarsanya", "Aarav Patel", "Vivaan Amin", "Krish Chauhan",
-                "Dhruv Panchal", "Yash Lad", "Parth Trivedi", "Neel Dave",
-                "Harsh Solanki", "Kunal Brahmbhatt", "Nirav Joshi"],
+      captainName: "Rajiv Tarsarya", jerseyColor: "#0b3a75", wallpaper: "", profileImage: "img/captains/pragji-veers.jpg",
+      players: [{ name: "Rajiv Tarsarya", photo: "img/captains/pragji-veers.jpg" }, "Akshar Patel", "Ricky Patel", "Vivek Patel",
+                "Vipul Patel", "Vansh Patel", "Harit Patel", "Mit J Patel",
+                "Siddharth Patel", "Jigs Patel", "Kalpesh Narola", "Moksh Beldar",
+                "Jay Beldar", "Raj Patel"],
     },
     {
       teamName: "Tapo Murti Central", zone: "Brampton Central", group: "A",
       captainName: "Utkarsh Patel", jerseyColor: "#a3192f", wallpaper: "", profileImage: "",
-      players: ["Utkarsh Patel", "Mihir Thakkar", "Dev Kothari", "Rushi Gajjar",
-                "Smit Shah", "Darshan Modi", "Hemal Soni", "Jainil Rana",
-                "Kalp Purohit", "Maulik Bhatt", "Nisarg Pandya"],
+      players: ["Utkarsh Patel", "Pankaj Modha", "Jainish Patel", "Nishant Patel",
+                "Chirag Patel", "Umesh Darji", "Dilip Nandha", "Sandip Patel",
+                "Kashyap Brahmbhatt", "Vivek Thakkar", "Rakesh Vyas", "Saurabh Patel"],
     },
     {
       teamName: "Keshav Warriors", zone: "Scarborough", group: "A",
-      captainName: "Akshesh Patel", jerseyColor: "#1e6b3f", wallpaper: "", profileImage: "",
-      players: ["Akshesh Patel", "Ojas Prajapati", "Pranav Kansara", "Ronak Mehta",
-                "Sagar Vyas", "Tirth Mistry", "Ved Bhavsar", "Hiren Desai",
-                "Bhavin Parikh", "Chirag Raval", "Deep Vaghela"],
+      captainName: "Akshesh Patel", jerseyColor: "#1e6b3f", wallpaper: "", profileImage: "img/captains/keshav-warriors.jpg",
+      players: [{ name: "Akshesh Patel", photo: "img/captains/keshav-warriors.jpg" }, "Kirtan", "Sujal Patel", "Harshid Patel",
+                "Hardik Patel", "Bhavin Paladiya", "Kirtan Barot", "Tushar Rana",
+                "Parthrajsinh Mahida", "Anuj", "Harsh Patel", "Om Trivedi"],
     },
     {
       teamName: "Sarvasva", zone: "Miss / NY / Vaughan", group: "A",
-      captainName: "Harshil Bhatt", jerseyColor: "#5a2d8c", wallpaper: "", profileImage: "",
-      players: ["Harshil Bhatt", "Hardik Patel", "Jigar Amin", "Keval Chauhan",
-                "Malav Panchal", "Naitik Lad", "Om Trivedi", "Prit Dave",
-                "Rahil Solanki", "Shlok Brahmbhatt", "Tanmay Joshi"],
+      captainName: "Harshil Bhatt", jerseyColor: "#5a2d8c", wallpaper: "", profileImage: "img/captains/sarvasva.jpg",
+      players: [{ name: "Harshil Bhatt", photo: "img/captains/sarvasva.jpg" }, "Vraj Patel", "Kishan Thakkar", "Yogesh Patel",
+                "Bhavesh Patel", "Bhavik Patel", "Kishan Desai", "Bankim Modi",
+                "Dweep Dave", "Ankit Lakhani", "Dhruv Chetan Soni"],
     },
     {
       teamName: "Keshav Kings", zone: "Etobicoke 2", group: "A",
-      captainName: "Tarang Patel", jerseyColor: "#8f6200", wallpaper: "", profileImage: "",
-      players: ["Tarang Patel", "Urvish Thakkar", "Vraj Kothari", "Yug Gajjar",
-                "Aakash Shah", "Bhargav Modi", "Dhaval Soni", "Gaurang Rana",
-                "Ishan Purohit", "Jash Bhatt", "Kirtan Pandya"],
+      captainName: "Tarang Patel", jerseyColor: "#8f6200", wallpaper: "", profileImage: "img/captains/keshav-kings.jpg",
+      players: [{ name: "Tarang Patel", photo: "img/captains/keshav-kings.jpg" }, "Jaimin Gor", "Yash Brahmbhatt", "Smit Patel",
+                "Sagar Patel", "Purvesh Patel", "Chintan Patel", "Jayesh Makwana",
+                "Tirth Patel", "Krrish Patel", "Dhyeykumar Patel", "Biren Patel",
+                "Rahil Kanani"],
     },
 
     /* ----- Group B ----- */
     {
       teamName: "BE Sevaks", zone: "Brampton East 2", group: "B",
-      captainName: "Pradeep Moradiya", jerseyColor: "#b8461b", wallpaper: "", profileImage: "",
-      players: ["Pradeep Moradiya", "Manan Prajapati", "Nayan Kansara", "Paras Mehta",
-                "Raj Vyas", "Sahil Mistry", "Tejas Bhavsar", "Utsav Desai",
-                "Viraj Parikh", "Akshar Raval", "Bhavya Vaghela"],
+      captainName: "Pradeep Moradiya", jerseyColor: "#b8461b", wallpaper: "", profileImage: "img/captains/be-sevaks.jpg",
+      players: [{ name: "Pradeep Moradiya", photo: "img/captains/be-sevaks.jpg" }, "Vijay Patel", "Sharad", "Ritesh Dalwadi",
+                "Yogesh Patel", "Prakash Patel", "Mayur Patel", "Gautam Amin",
+                "Rakesh Soni", "Hitesh Brahmbhatt", "Jay Vijay Patel", "Dev",
+                "Vishal"],
     },
     {
       teamName: "Samp Spartans", zone: "Brampton West", group: "B",
-      captainName: "Het Surani", jerseyColor: "#0f6e7e", wallpaper: "", profileImage: "",
-      players: ["Het Surani", "Chintan Patel", "Devang Amin", "Hetav Chauhan",
-                "Kavan Panchal", "Lakshya Lad", "Meet Trivedi", "Naman Dave",
-                "Rudra Solanki", "Saumil Brahmbhatt", "Tushar Joshi"],
+      captainName: "Het Surani", jerseyColor: "#0f6e7e", wallpaper: "", profileImage: "img/captains/samp-spartans.jpg",
+      players: [{ name: "Het Surani", photo: "img/captains/samp-spartans.jpg" }, "Rohan Patel", "Darshnik Patel", "Niraj Patel",
+                "Paras Patel", "Nehanshu Nai", "Piyush Patel", "Amrish Kotecha",
+                "Chirag", "Gyan", "Kaushal", "Ravin Inamdar",
+                "Ruddresh Patel"],
     },
     {
       teamName: "Mahant Mavericks", zone: "Hamilton / KWC", group: "B",
-      captainName: "Vrajesh Tailor", jerseyColor: "#343f4f", wallpaper: "", profileImage: "",
-      players: ["Vrajesh Tailor", "Vatsal Thakkar", "Anuj Kothari", "Brijesh Gajjar",
-                "Divyesh Shah", "Jatin Modi", "Kishan Soni", "Mayur Rana",
-                "Nikunj Purohit", "Pratik Bhatt", "Rohan Pandya"],
+      captainName: "Vrajesh Tailor", jerseyColor: "#343f4f", wallpaper: "", profileImage: "img/captains/mahant-mavericks.jpg",
+      players: [{ name: "Vrajesh Tailor", photo: "img/captains/mahant-mavericks.jpg" }, "Parth Patel", "Jayesh Sabaliya", "Yash Patel",
+                "Dhrumilkumar Patel", "Jackie Desai", "Rajdeep Zala", "Aditya Limbachiya",
+                "Bhavin Surti", "Vaibhav Surti", "Rudra Patel", "Trushar Bhavsar"],
     },
     {
       teamName: "Pramukh Warriors", zone: "Etobicoke 1", group: "B",
-      captainName: "Ritesh Patel", jerseyColor: "#7d1748", wallpaper: "", profileImage: "",
-      players: ["Ritesh Patel", "Savan Prajapati", "Tapan Kansara", "Umang Mehta",
-                "Vishal Vyas", "Yatin Mistry", "Arjun Bhavsar", "Bhumik Desai",
-                "Dixit Parikh", "Jeet Raval", "Ketan Vaghela"],
+      captainName: "Ritesh Patel", jerseyColor: "#7d1748", wallpaper: "", profileImage: "img/captains/pramukh-warriors.jpg",
+      players: [{ name: "Ritesh Patel", photo: "img/captains/pramukh-warriors.jpg" }, "Yash Patel", "Gunjan", "Patel Harsh",
+                "Sanket", "Harsh Patel", "Siddharth Patel", "Devdatt Gadhvi",
+                "Pankaj Patel", "Vinit Usdad", "Jalat Patel", "Jenish Vekariya"],
     },
     {
       teamName: "Sahajanandi Team", zone: "Etobicoke 3", group: "B",
-      captainName: "Hari Lakhani", jerseyColor: "#2251b8", wallpaper: "", profileImage: "",
-      players: ["Hari Lakhani", "Mitul Patel", "Nilay Amin", "Pujan Chauhan",
-                "Ravi Panchal", "Sneh Lad", "Tarun Trivedi", "Vipul Dave",
-                "Alpesh Solanki", "Bhavesh Brahmbhatt", "Hitesh Joshi"],
+      captainName: "Hari Lakhani", jerseyColor: "#2251b8", wallpaper: "", profileImage: "img/captains/sahajanandi-team.jpg",
+      players: [{ name: "Hari Lakhani", photo: "img/captains/sahajanandi-team.jpg" }, "Jay Parekh", "Yogesh Jodhani", "Divyesh Parekh",
+                "Bakul Parekh", "Kunal Dhakan", "Chetan Soni", "Manav Parekh",
+                "Ved", "Yash Khandla", "Parth Patel", "Keval Patel",
+                "Ruchir"],
     },
   ],
 
@@ -177,17 +195,31 @@ window.CUP_DATA = {
      score2      - team2's score, the same way.
      result      - e.g. "Pragji Veers won by 12 runs". Shown on Past (and Live).
      cricheroes  - the match's FULL cricheroes.com address, for example
-                   "https://cricheroes.com/scorecard/...". Past matches link
-                   to their scorecard, live ones to the live score. Leave ""
-                   if none. Do NOT paste the short chshare.link link that the
-                   app's Share button gives: on a phone it opens the
-                   CricHeroes app, or the Play Store / App Store when the app
-                   is not installed, instead of the scorecard. To get the full
-                   address, open the share link on a computer and copy it from
-                   the address bar, or give the share link to Claude.
+                   "https://cricheroes.com/scorecard/...". On the Past tab
+                   the card's "Scorecard" button opens it; on Live, "Live
+                   score". Leave "" if none: the button then opens the
+                   tournament's past or live matches on CricHeroes instead.
+                   Do NOT paste the short chshare.link link that the app's
+                   Share button gives: on a phone it opens the CricHeroes
+                   app, or the Play Store / App Store when the app is not
+                   installed, instead of the scorecard. To get the full
+                   address, open the share link on a computer and copy it
+                   from the address bar, or give the share link to Claude.
+
+     ON THE DAY, use the organisers' admin page (a separate, private link:
+     see README.md) instead of editing this file: it moves matches between
+     Upcoming, Live and Past and saves scores, results, links and the
+     final's two teams for everyone within seconds. What it saves overrides
+     the values here; its Reset button goes back to them. Editing this file
+     is still fine before or after the day, and is what a visitor sees when
+     they are not signed in to claude.ai (see js/live.js and the README).
 
      After each match: set status to "Past", fill in the two scores and the
-     result, and paste the CricHeroes link. Then update STANDINGS below.
+     result, and paste the CricHeroes link. The standings update themselves
+     from these. Write scores as runs/wickets (overs), e.g. "98/4 (10)" or
+     "72/3 (8.2)"; a side bowled out is "64/10 (9.1)" or "64 all out (9.1)".
+     Start the result with the winning team's name, e.g. "Pragji Veers won
+     by 12 runs"; write "Match tied" or "No result" when that happens.
      ------------------------------------------------------------------------ */
   schedule: [
     { type: "event", title: "Opening ceremony", detail: "", matchDate: "Saturday, December 26", matchTime: "7:45 AM", status: "Upcoming" },
@@ -206,14 +238,55 @@ window.CUP_DATA = {
   ],
 
   /* ------------------------------------------------------------------------
-     STANDINGS - update after each match (copy the numbers from the points
-     table on CricHeroes). Each group gets its own table
-     (the group comes from the team above). A table sorts itself by points,
-     then net run rate (nrr). While every team is on 0 matches, the page says
-     the tournament has not started and marks no leader.
-     While cricheroesEmbed.standings is set, the page shows CricHeroes' own
-     points table instead, and these tables appear only where that frame
-     cannot be shown (such as Claude's artifact preview).
+     CRICHEROES PREVIEW - TEMPORARY (owner's request, Dec 2026)
+     Until Pramukh Cup matches are played, the Past and Live tabs show these
+     sample cards so the CricHeroes buttons can be tried. Each one links to a
+     real match of ANOTHER tournament on CricHeroes. The page marks them
+     "Preview" and shows no scores for them.
+
+     They switch themselves off:
+       - on the "until" date (written YYYY-MM-DD), and
+       - in a tab as soon as any Pramukh Cup match in it is Past or Live.
+     To switch them off sooner, set on: false (or delete this block).
+
+     link        - the tournament the big CricHeroes card opens while the
+                   preview shows. Leave "" to keep the Pramukh Cup's own
+                   page (tournament.cricheroes above).
+     past, live  - sample cards: { series, team1, team2, cricheroes }.
+                   series is the other tournament's name, shown on the card.
+                   cricheroes is that match's link on CricHeroes.
+     ------------------------------------------------------------------------ */
+  cricheroesPreview: {
+    on: true,
+    until: "2026-12-26",
+    link: "",
+    past: [
+      { series: "Vibrance Premier League 2026", team1: "Dashing Capitals", team2: "Royal Challengers",
+        cricheroes: "https://cricheroes.com/scorecard/26277306/vibrance-premier-league-2026-mens/dashing-capitals-vs-royal-challengers/summary" },
+      { series: "CCL 2026", team1: "Fine Legs", team2: "The Boys",
+        cricheroes: "https://cricheroes.com/scorecard/25429469/ccl-2026/fine-legs-vs-the-boys/summary" },
+      { series: "Augmented Premier League 2026", team1: "Meta Mavericks", team2: "Fearless Phoenix",
+        cricheroes: "https://cricheroes.com/scorecard/22936700/augmented-premier-league-2026/meta-mavericks-vs-fearless-phoenix/scorecard" },
+      { series: "Smart Cricket Premier League 2026", team1: "Pimpri Eagle Changers", team2: "Maharashtra Cricket King",
+        cricheroes: "https://cricheroes.com/scorecard/22609811/smart-cricket-premier-league-2026/pimpri-eagle-changers-vs-maharashtra-cricket-king/scorecard" },
+    ],
+    live: [
+      { series: "Abhanpur Junior Premier League", team1: "Bajrang Blasters", team2: "Apex Titans",
+        cricheroes: "https://cricheroes.com/scorecard/26687857/abhanpur-junior-premier-league-season-01-/bajrang-blasters-vs-apex-titans/live" },
+    ],
+  },
+
+  /* ------------------------------------------------------------------------
+     STANDINGS - nothing to do here normally. The Standings page works each
+     group's points table out from the SCHEDULE above: every group match
+     marked "Past" counts, using its scores (score1, score2) for the net run
+     rate and its result for the winner. So after each match, update the
+     schedule only.
+
+     Leave every number below at 0. Type numbers here only to show a table
+     copied by hand from CricHeroes instead: once any team below has "match"
+     above 0, the page shows these rows exactly as typed (and stops working
+     the table out from the results). Set them back to 0 to undo that.
      ------------------------------------------------------------------------ */
   standings: [
     { teamName: "Pragji Veers",       match: 0, won: 0, lost: 0, pts: 0, nrr: "0.000" },
@@ -227,6 +300,31 @@ window.CUP_DATA = {
     { teamName: "Pramukh Warriors",   match: 0, won: 0, lost: 0, pts: 0, nrr: "0.000" },
     { teamName: "Sahajanandi Team",   match: 0, won: 0, lost: 0, pts: 0, nrr: "0.000" },
   ],
+
+  /* ------------------------------------------------------------------------
+     ORANGE CAP and PURPLE CAP - the Heroes page (More > Heroes).
+     Copy them from the tournament's Leaderboard on CricHeroes after each
+     match (the site cannot read CricHeroes by itself), here or on the
+     admin page, whose saved lists override these. Any order: the page
+     sorts them and shows the top five, the leader in a big card with their
+     avatar.
+
+     orange (most runs):     { player, team, runs, matches, balls }
+     purple (most wickets):  { player, team, wickets, matches, overs, runs }
+
+     player   - spelt as in the team's players list above, so their avatar
+                shows. team - the teamName, exactly.
+     matches  - optional: shown as "in 2 matches".
+     balls    - optional (orange): balls faced, for the strike rate.
+     overs, runs - optional (purple): overs bowled ("7.4") and runs given,
+                for the economy rate.
+     Example:
+       orange: [ { player: "Full Name", team: "Pragji Veers", runs: 74, matches: 2, balls: 51 } ],
+     ------------------------------------------------------------------------ */
+  caps: {
+    orange: [],
+    purple: [],
+  },
 
   /* ------------------------------------------------------------------------
      SPONSORS - one line per banner. These three are carried over from the

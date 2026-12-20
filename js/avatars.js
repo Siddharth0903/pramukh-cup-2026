@@ -46,7 +46,8 @@
     return L(d, col, size);
   }
 
-  var SKIN = "#f1cba6 #e3b387 #d6a070 #c88c5c #b8794b #a3663d #8d5532 #764428 #5f3520".split(" ");
+  // One warm, light-brown skin tone for every avatar (owner's request, Dec 2026).
+  var SKIN = ["#d29a6a"];
   var GREY = "#7c7873";
   var HAIR = ("#16110f #16110f #16110f #1f1612 #1f1612 #2b1d15 #3a2619 #4b3121 " + GREY).split(" ");
   // consecutive seeds walk these lists so squad neighbours differ
@@ -152,6 +153,16 @@
     });
   }
 
+  /* True for the avatars drawn as the wicket keeper (keeper gloves). Keep in
+     step with the head / prop choice in Cup.avatar below. Used to keep the
+     keeper off the captains (owner's request, Dec 2026). */
+  Cup.avatarIsKeeper = function (seed) {
+    seed = Math.abs(Math.floor(Number(seed))) % 1e6 || 0;
+    var blk = Math.floor(seed / 9);
+    var head = HEAD[(seed + blk) % 9], prop = PROPS[(seed + blk * 2) % 9];
+    return prop === "gloves" || (prop === "ball" && head === "helmet");
+  };
+
   Cup.avatar = function (seed, color) {
     seed = Math.abs(Math.floor(Number(seed))) % 1e6 || 0;
     var c = /^#[0-9a-f]{6}$/i.test(color) ? String(color).toLowerCase() : "#04346c";
@@ -160,7 +171,7 @@
 
     // visible traits cycle; the rest is random. t = head turn
     var head = HEAD[(seed + blk) % 9], prop = PROPS[(seed + blk * 2) % 9];
-    var expr = EXPR[(seed + blk * 3) % 7], skin = SKIN[(seed * 5 + 2 + blk) % 9];
+    var expr = EXPR[(seed + blk * 3) % 7], skin = SKIN[(seed * 5 + 2 + blk) % SKIN.length];
     var hc = pick(HAIR), hs = pick(HAIRSTYLE);
     var w = 24.6 + R() * 2.4, l = CX - w, r = CX + w, chin = 9 + R() * 6, t = Math.floor(R() * 5) - 2;
     var fh = R(), fhair = fh < .36 ? "none" : fh < .56 ? "stubble" : fh < .74 ? "moustache" : "beard";

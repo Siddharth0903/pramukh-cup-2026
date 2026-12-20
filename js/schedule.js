@@ -5,10 +5,23 @@
    entry's "status" ("Upcoming", "Live" or "Past") decides its tab.
    Team pages reuse Cup.fixtures (list, status, wire).
 
-   The page is the tabs, a search and the rows, and nothing else (owner's
-   request, Dec 2026): no match count, no CricHeroes link or frames, no
-   when/where/format box. A match's own CricHeroes link (match.cricheroes)
-   still shows on its row and in its pop-up once one is added.
+   The page is the tabs, a search and the matches (owner's request, Dec
+   2026): no match count, no CricHeroes frames, no when/where/format box.
+
+   Past and Live (owner's request, Dec 2026) open with a CricHeroes card
+   linking to the tournament's past or live matches there, and show each
+   match as a score card with its own button: "Scorecard" (Past) or
+   "Live score" (Live). The button uses the match's "cricheroes" link; a
+   match without one links to the tournament's past or live matches.
+   Upcoming keeps the plain rows. Both show the two teams side by side,
+   facing each other with a "v" between them (owner's request, Dec 2026).
+   Until the Pramukh Cup's own matches are played, cricheroesPreview in
+   data/tournament.js can fill Past and Live with sample cards (marked
+   "Preview") that link to matches of other tournaments on CricHeroes.
+
+   Motion: cards and rows rise in as they scroll into view, buttons ripple
+   where they are pressed, and a CricHeroes button shows a short "Opening
+   CricHeroes" note. None of it runs with reduced motion, except the note.
 
    An entry is a match (two teams, opens a pop-up) or an event (type: "event",
    such as the opening ceremony; a plain row that is not clickable).
@@ -159,6 +172,233 @@
       .join("");
   }
 
+  /* ----------------------- Past and Live: score cards ----------------------- */
+
+  var OUT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9.5 8H16v6.5"></path></svg>';
+  var NEW_TAB = '<span class="visually-hidden"> (opens CricHeroes in a new tab)</span>';
+  var CH_PATHS = { past: "/matches/past-matches", live: "/matches/live-matches" };
+
+  /* The tournament's past or live matches on CricHeroes ("" without a link). */
+  function chLink(base, key) {
+    base = Cup.link(base);
+    return base && CH_PATHS[key] ? base.replace(/\/+$/, "") + CH_PATHS[key] : base;
+  }
+
+  /* cricheroesPreview, while it is on and its "until" date has not come. */
+  function previewData() {
+    var p = Cup.data.cricheroesPreview;
+    if (!p || p.on === false) return null;
+    var until = new Date(String(p.until || "") + "T00:00:00");
+    if (!isNaN(until.getTime()) && new Date() >= until) return null;
+    return p;
+  }
+
+  /* The team named as winner in the result ("Pragji Veers won by 12 runs"). */
+  function winner(match) {
+    var result = String(match.result || "").toLowerCase();
+    if (!result) return "";
+    var names = [match.team1, match.team2];
+    for (var i = 0; i < names.length; i++) {
+      if (has(names[i]) && result.indexOf(String(names[i]).toLowerCase() + " won") !== -1) return names[i];
+    }
+    return "";
+  }
+
+  /* "98/4 (10)" -> the runs big, "10 ov" small under them. */
+  function scoreParts(score) {
+    var m = String(score).match(/^(.*?)\s*\(([^)]*)\)\s*$/);
+    if (!m || !m[1]) return esc(score);
+    var overs = m[2].trim();
+    if (overs && !/ov/i.test(overs)) overs += " ov";
+    return esc(m[1]) + (overs ? '<small class="rcard__overs">' + esc(overs) + "</small>" : "");
+  }
+
+  /* One side of a score card: badge, name and zone, score, then "Won".
+     Always four parts, so the two sides line up even when one is empty. */
+  function side(teamName, score, otherScore, state, win) {
+    var team = Cup.team(teamName);
+    var runs = has(score)
+      ? '<span class="rcard__score">' + scoreParts(score) + "</span>"
+      : state === "live" && has(otherScore) ? '<span class="rcard__score is-waiting">Yet to bat</span>' : "<span></span>";
+    return (
+      '<span class="rcard__side' + (win ? " is-win" : "") + '">' +
+        Cup.badge(team) +
+        '<span class="rcard__name">' +
+          "<span>" + esc(teamName) + "</span>" +
+          (team.zone ? '<span class="rcard__zone">' + esc(team.zone) + "</span>" : "") +
+        "</span>" +
+        runs +
+        (win ? '<span class="rcard__won">Won</span>' : "<span></span>") +
+      "</span>"
+    );
+  }
+
+  function goButton(link, state, own) {
+    if (!link) return "";
+    var live = state === "live";
+    var label = live ? "Live score" : own ? "Scorecard" : "Find the scorecard";
+    var sub = live
+      ? own ? "Ball by ball on CricHeroes" : "Live matches on CricHeroes"
+      : own ? "Full scorecard on CricHeroes" : "Past matches on CricHeroes";
+    return (
+      '<a class="rcard__go" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" data-out>' +
+        '<span class="rcard__go-text">' +
+          '<span class="rcard__go-label">' + label + "</span>" +
+          '<span class="rcard__go-sub">' + sub + "</span>" +
+        "</span>" +
+        '<span class="rcard__go-icon">' + OUT_ICON + "</span>" +
+        NEW_TAB +
+      "</a>"
+    );
+  }
+
+  /* One score card. "index" is the entry's place in the schedule (real
+     matches open their pop-up); preview cards have none and do not open. */
+  function card(match, index, state, base, preview) {
+    if (isEvent(match)) {
+      return (
+        '<li class="rcard-event rv">' +
+          '<span class="rcard-event__time">' + esc(isTBA(match.matchTime) ? "Time TBA" : match.matchTime) + "</span>" +
+          '<span class="rcard-event__title">' + esc(match.title || "Event") + "</span>" +
+          (has(match.detail) ? '<span class="rcard-event__detail">' + esc(match.detail) + "</span>" : "") +
+        "</li>"
+      );
+    }
+
+    var own = Cup.link(match.cricheroes);
+    var win = state === "past" ? winner(match) : "";
+    var label = preview
+      ? match.series || "Another tournament"
+      : [isFinal(match) ? "Final" : match.series, match.group ? "Group " + match.group : ""].filter(has).join(" · ");
+    var mark = (state === "live" && !preview ? liveMark() : "") +
+      (preview ? '<span class="rcard__tag">Preview</span>'
+        : state === "past" ? '<span class="rcard__time">' + esc(isTBA(match.matchTime) ? "Result" : match.matchTime) + "</span>" : "");
+
+    var result = has(match.result)
+      ? esc(match.result)
+      : state === "past" && !preview ? "Result to be added" : "";
+
+    var tagOpen = preview ? '<div class="rcard__main">' : '<button type="button" class="rcard__main" data-match="' + index + '">';
+    var tagClose = preview ? "</div>" : "</button>";
+
+    return (
+      '<li class="rcard rcard--' + state + (isFinal(match) ? " is-final" : "") + (preview ? " is-preview" : "") + ' rv">' +
+        tagOpen +
+          '<span class="rcard__head"><span class="rcard__label">' + esc(label) + '</span><span class="rcard__mark">' + mark + "</span></span>" +
+          '<span class="rcard__teams">' +
+            side(match.team1, match.score1, match.score2, state, win === match.team1) +
+            '<span class="rcard__v">v</span>' +
+            side(match.team2, match.score2, match.score1, state, win === match.team2) +
+          "</span>" +
+          (result ? '<span class="rcard__result' + (has(match.result) ? "" : " is-quiet") + '">' + result + "</span>" : "") +
+        tagClose +
+        goButton(own || chLink(base, state), state, !!own) +
+      "</li>"
+    );
+  }
+
+  /* Score cards, under a heading per date (real matches) or in one list (preview). */
+  function cardList(items, state, base, preview) {
+    if (preview) {
+      return '<ul class="rcards">' + items.map(function (m) { return card(m, -1, state, base, true); }).join("") + "</ul>";
+    }
+    var order = [];
+    var byDate = {};
+    items.forEach(function (item) {
+      var key = isTBA(item.match.matchDate) ? "" : String(item.match.matchDate);
+      if (!byDate[key]) { byDate[key] = []; order.push(key); }
+      byDate[key].push(item);
+    });
+    return order.map(function (key) {
+      return (
+        '<section class="day">' +
+          '<div class="day__head"><h2 class="day__title">' + esc(key || "Date to be announced") + "</h2></div>" +
+          '<ul class="rcards">' +
+            byDate[key].map(function (item) { return card(item.match, item.index, state, base, false); }).join("") +
+          "</ul>" +
+        "</section>"
+      );
+    }).join("");
+  }
+
+  var SEAM =
+    '<svg class="ch-hub__ball" viewBox="0 0 120 120" aria-hidden="true">' +
+      '<circle cx="60" cy="60" r="56"></circle>' +
+      '<path class="ch-hub__seam" d="M34 9c17 27 17 75 0 102M86 9c-17 27-17 75 0 102"></path>' +
+      '<path class="ch-hub__stitch" d="M28 13c15 26 15 68 0 94M40 13c15 26 15 68 0 94M80 13c-15 26-15 68 0 94M92 13c-15 26-15 68 0 94"></path>' +
+    "</svg>";
+
+  /* The big CricHeroes card at the top of Past and Live. */
+  function hub(tab, base, preview) {
+    var href = chLink(base, tab);
+    if (!href) return "";
+    var live = tab === "live";
+    return (
+      '<section class="ch-hub ch-hub--' + tab + ' rv" aria-labelledby="ch-hub-title">' +
+        SEAM +
+        '<p class="ch-hub__eyebrow">' +
+          (live ? '<span class="live-dot" aria-hidden="true"></span>Live scoring' : "Scorecards") +
+          '<span class="ch-hub__on">on CricHeroes</span>' +
+          (preview && Cup.link(preview.link) ? '<span class="ch-hub__preview">Preview</span>' : "") +
+        "</p>" +
+        '<h2 class="ch-hub__title" id="ch-hub-title">' + (live ? "Follow every ball as it happens" : "Every match, ball by ball") + "</h2>" +
+        '<p class="ch-hub__text">' +
+          (live
+            ? "While a match is on, its score updates ball by ball on CricHeroes."
+            : "Full scorecards and ball-by-ball commentary for every finished match.") +
+        "</p>" +
+        '<a class="ch-hub__go" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" data-out>' +
+          (live ? "Open live matches" : "Open past matches") +
+          '<span class="ch-hub__go-icon">' + OUT_ICON + "</span>" +
+          NEW_TAB +
+        "</a>" +
+      "</section>"
+    );
+  }
+
+  /* ------------------------------- motion ------------------------------- */
+
+  function calm() {
+    return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
+  /* Rise in whatever in "container" carries .rv as it scrolls into view;
+     the ones that arrive together follow one another. */
+  function reveal(container) {
+    var items = Array.prototype.slice.call(container.querySelectorAll(".rv:not(.is-in)"));
+    if (!items.length) return;
+    if (calm() || Cup.quietDraw || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("is-in"); });
+      return;
+    }
+    var seen = new IntersectionObserver(function (entries) {
+      var k = 0;
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.style.setProperty("--d", Math.min(k++, 7) * 70 + "ms");
+        entry.target.classList.add("is-in");
+        seen.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -6% 0px" });
+    items.forEach(function (el) { seen.observe(el); });
+  }
+
+  /* A ripple from the point pressed, on the CricHeroes buttons. */
+  function ripple(event) {
+    var target = event.target.closest(".rcard__go, .ch-hub__go");
+    if (!target || calm()) return;
+    var box = target.getBoundingClientRect();
+    var dot = document.createElement("span");
+    dot.className = "press-ripple";
+    dot.setAttribute("aria-hidden", "true");
+    dot.style.left = event.clientX - box.left + "px";
+    dot.style.top = event.clientY - box.top + "px";
+    dot.style.setProperty("--r", (Math.max(box.width, box.height) * 2.4 / 12).toFixed(1));
+    target.appendChild(dot);
+    dot.addEventListener("animationend", function () { dot.remove(); });
+    setTimeout(function () { dot.remove(); }, 900);
+  }
+
   /* ---------------------------- match pop-up ---------------------------- */
 
   function squad(teamName) {
@@ -269,6 +509,7 @@
         : "") +
       '<div class="match__squads">' + squad(match.team1) + squad(match.team2) + "</div>";
 
+    dialog.setAttribute("data-match", String(index)); // app.js redraws it when a new score arrives
     Cup.openDialog(dialog);
   }
 
@@ -335,6 +576,7 @@
           }).join("") +
         "</div>" +
         '<div id="schedule-panel" role="tabpanel">' +
+          '<div id="schedule-hub"></div>' +
           (all.length
             ? '<div class="controls" id="schedule-controls">' +
                 '<div class="field field--search">' +
@@ -351,10 +593,15 @@
             : "") +
           '<p class="visually-hidden" role="status" id="schedule-status"></p>' +
           '<div id="schedule-results"></div>' +
-        "</div>";
+        "</div>" +
+        '<p class="out-toast" id="out-toast" role="status" aria-live="polite">' +
+          '<span class="out-toast__ball" aria-hidden="true"></span><span class="out-toast__text"></span>' +
+        "</p>";
+
 
       var tabButtons = Array.prototype.slice.call(root.querySelectorAll("[data-tab]"));
       var panel = root.querySelector("#schedule-panel");
+      panel.classList.toggle("sched-motion", !calm() && !Cup.quietDraw); // no rise-in when new results redraw the page
       var results = root.querySelector("#schedule-results");
       var controls = root.querySelector("#schedule-controls");
       var search = root.querySelector("#schedule-search");
@@ -362,6 +609,10 @@
       var select = root.querySelector("#schedule-date");
       var statusLine = root.querySelector("#schedule-status");
       var chipRow = root.querySelector(".chips");
+      var hubBox = root.querySelector("#schedule-hub");
+      var toast = root.querySelector("#out-toast");
+      var toastTimer = 0;
+      var preview = previewData();
       var group = "";
       var announce = false;
 
@@ -401,13 +652,26 @@
           return !query || teamHit(m.team1, query) || teamHit(m.team2, query);
         });
 
-        if (!items.length) {
-          results.innerHTML = '<p class="panel empty">' + esc(emptyText(tab, all.length)) + "</p>";
+        var scored = tab !== "upcoming";
+        var sample = usePreview(tab);
+        if (sample) {
+          results.innerHTML =
+            '<p class="preview-note rv"><span class="preview-note__tag">Preview</span>' +
+              "<span>Sample cards linked to matches from other tournaments on CricHeroes, to try the buttons. " +
+              "Pramukh Cup matches take their place once they are played.</span>" +
+            "</p>" +
+            cardList(sample, tab, hubBase(), true);
+        } else if (!items.length) {
+          results.innerHTML = '<p class="panel empty rv">' + esc(emptyText(tab, all.length)) + "</p>";
         } else if (!shown.length) {
-          results.innerHTML = '<p class="panel empty">No matches for that search. Try a different team, zone or group.</p>';
+          results.innerHTML = '<p class="panel empty rv">No matches for that search. Try a different team, zone or group.</p>';
+        } else if (scored) {
+          results.innerHTML = cardList(shown, tab, hubBase(), false);
         } else {
           results.innerHTML = list(shown);
+          results.querySelectorAll(".day__head, .fixtures > li").forEach(function (el) { el.classList.add("rv"); });
         }
+        reveal(results);
 
         // Tell screen readers what a search or group button left.
         if (statusLine && announce) {
@@ -416,9 +680,32 @@
         }
       }
 
-      function selectTab(key, focus) {
+      /* Preview cards for Past or Live while that tab has no Pramukh Cup match. */
+      function usePreview(key) {
+        if (!preview || key === "upcoming" || countMatches(byTab[key])) return null;
+        var cards = (preview[key] || []).filter(function (m) { return m && has(m.team1) && has(m.team2); });
+        return cards.length ? cards : null;
+      }
+
+      /* The CricHeroes address the hub opens: the preview's while it shows. */
+      function hubBase() {
+        return (usePreview(tab) && Cup.link(preview.link)) || (Cup.data.tournament || {}).cricheroes;
+      }
+
+      function showToast() {
+        if (!toast) return;
+        toast.querySelector(".out-toast__text").textContent = "Opening CricHeroes in a new tab";
+        toast.classList.add("is-on");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove("is-on"); }, 2600);
+      }
+
+      /* "chosen": the visitor picked this tab, so it stays picked on their
+         next visit; the tab opened by default is worked out again each time
+         (a match that goes Live during the day then opens Live). */
+      function selectTab(key, focus, chosen) {
         tab = key;
-        chosenTab = key;
+        if (chosen) chosenTab = key;
         tabButtons.forEach(function (button) {
           var on = button.getAttribute("data-tab") === key;
           button.setAttribute("aria-selected", String(on));
@@ -429,18 +716,20 @@
           }
         });
         if (controls) controls.hidden = !byTab[key].length;
+        hubBox.innerHTML = key === "upcoming" ? "" : hub(key, hubBase(), usePreview(key) && preview);
+        reveal(hubBox);
         fillDates();
         draw();
       }
 
       tabButtons.forEach(function (button, i) {
-        button.addEventListener("click", function () { selectTab(button.getAttribute("data-tab")); });
+        button.addEventListener("click", function () { selectTab(button.getAttribute("data-tab"), false, true); });
         button.addEventListener("keydown", function (event) {
           var step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
           if (!step) return;
           event.preventDefault();
           var next = tabButtons[(i + step + tabButtons.length) % tabButtons.length];
-          selectTab(next.getAttribute("data-tab"), true);
+          selectTab(next.getAttribute("data-tab"), true, true);
         });
       });
 
@@ -461,6 +750,10 @@
       if (search) search.addEventListener("input", function () { announce = true; draw(); });
       if (select) select.addEventListener("change", draw);
       wire(results);
+      panel.addEventListener("pointerdown", ripple);
+      panel.addEventListener("click", function (event) {
+        if (event.target.closest("[data-out]")) showToast();
+      });
       selectTab(tab);
     },
   };

@@ -67,12 +67,14 @@
     return team && team.jerseyColor ? ' style="--team:' + Cup.esc(team.jerseyColor) + '"' : "";
   }
 
-  /* Small round team badge: the team's profileImage, or its initials.
-     A name that is not a listed team (the final's "Group A winner") gets an
-     outlined badge. */
-  Cup.badge = function (team) {
+  /* Small round team badge: the team's profileImage (the captain's
+     headshot), or its initials. With plain set it is always the initials,
+     for places where a face would be read as someone else's (beside another
+     player's name). A name that is not a listed team (the final's
+     "Group A winner") gets an outlined badge. */
+  Cup.badge = function (team, plain) {
     var label = Cup.esc(Cup.shortLabel(team.teamName));
-    if (team.profileImage) {
+    if (team.profileImage && !plain) {
       return (
         '<img class="badge" src="' + Cup.esc(team.profileImage) + '" alt="" ' +
         'data-fallback="badge" data-label="' + label + '"' + colorStyle(team) + ">"
@@ -225,8 +227,9 @@
 
   /* Which cartoon avatar each squad position gets (owner's request, Dec 2026):
      every team draws from the same set, but in its own scrambled order, and
-     no two captains share an avatar. The order comes from the team's name and
-     place in the list, so it is the same on every visit and on every page. */
+     every captain gets a different avatar, never the wicket-keeper one. The
+     order comes from the team's name and place in the list, so it is the
+     same on every visit and on every page. */
   function nameHash(text) {
     var h = 2166136261;
     for (var i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
@@ -247,16 +250,60 @@
     return order;
   }
 
+  /* The captains' avatars: the first non-keeper avatars, one per team, shared
+     out in a fixed scrambled order, so no two captains look the same. */
+  function captainSeeds(teams) {
+    var pool = [];
+    for (var seed = 0; pool.length < teams && seed < 1000; seed++) {
+      if (!(Cup.avatarIsKeeper && Cup.avatarIsKeeper(seed))) pool.push(seed);
+    }
+    return shuffled(pool.length, 2026).map(function (i) { return pool[i]; });
+  }
+
+  /* Each team's order: its captain's avatar first, then its own scramble,
+     picked so that the three cards after the captain differ from every
+     other team's at the same places (the first cards a visitor sees). */
+  var AVOID = 3;
+  var orderMemo = {};
+
+  function squadLength(team) {
+    var list = (team && team.players) || [];
+    var key = function (text) { return String(text || "").trim().toLowerCase().replace(/\s+/g, " "); };
+    var captain = key(team && team.captainName);
+    var found = list.some(function (p) { return key(Cup.playerName(p)) === captain; });
+    return list.length + (captain && !found ? 1 : 0);
+  }
+
+  function teamOrder(index, count) {
+    var memo = index + ":" + count;
+    if (orderMemo[memo]) return orderMemo[memo];
+    var teams = data.teams || [];
+    var first = captainSeeds(teams.length)[index];
+    if (first == null || first >= count) first = null; // a squad too small keeps its own first
+    var earlier = [];
+    for (var j = 0; j < index; j++) earlier.push(teamOrder(j, squadLength(teams[j])));
+    var name = String((teams[index] && teams[index].teamName) || "");
+    var best = null;
+    for (var salt = 0; salt < 3000; salt++) {
+      var order = shuffled(count, nameHash(name + "#" + index + "#" + salt));
+      var cap = first == null ? order[0] : first;
+      order = [cap].concat(order.filter(function (seed) { return seed !== cap; }));
+      if (!best) best = order;
+      var clash = earlier.some(function (other) {
+        for (var p = 1; p <= AVOID; p++) if (other[p] != null && other[p] === order[p]) return true;
+        return false;
+      });
+      if (!clash) { best = order; break; }
+    }
+    return (orderMemo[memo] = best);
+  }
+
   Cup.avatarSeeds = function (team, count) {
-    var order = shuffled(count, nameHash(String((team && team.teamName) || "")));
     var index = Cup.teamIndex(team);
-    if (index < 0 || !count) return order;
-    // The captain (first in the squad) gets an avatar no other captain has,
-    // while there are at least as many avatars as teams.
-    var teams = (data.teams || []).length;
-    var first = shuffled(Math.max(count, teams), 2026)[index] % count;
-    return [first].concat(order.filter(function (seed) { return seed !== first; }));
+    if (index < 0 || !count) return shuffled(count, nameHash(String((team && team.teamName) || "")));
+    return teamOrder(index, count).slice();
   };
+
 
   /* Mix a "#rrggbb" colour towards white by "amount" (0 to 1). */
   function tint(hex, amount) {
