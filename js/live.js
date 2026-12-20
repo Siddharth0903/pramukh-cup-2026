@@ -42,8 +42,8 @@
      secret: they only say which project to talk to; the database's rules
      decide who may do what. Empty: no live updates, the file's data only. */
   var FIREBASE = {
-    apiKey: "",
-    projectId: "",
+    apiKey: "AIzaSyBKm1jpCOxhvf2_SmYebWuTgicaQEWt1Fs",
+    projectId: "pramukhcup26",
   };
 
   var DOC = "live/state";

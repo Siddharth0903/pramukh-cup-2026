@@ -13,7 +13,10 @@ https://codewvansh.github.io/pramukh-cup-2026/
   work here. When copying from the artifact, keep those.
 - **Match day updates show here, live.** The organisers' admin page saves
   to a Firebase database that this site listens to (README.md, "Match day
-  updates"). Nobody needs to sign in to see them.
+  updates"). Nobody needs to sign in to see them. The project is
+  `pramukhcup26` (set in `js/live.js`). It was connected on 20 Dec 2026 and
+  tested end to end: a save on the admin page showed on a visitor's page in
+  under a second.
 - **The admin page is not in this repository**, on purpose: it has its own
   repository and address, and nothing here links to it, so visitors don't
   come across it. It loads this site's data and scripts from
