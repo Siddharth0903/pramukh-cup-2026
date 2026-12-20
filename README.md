@@ -41,6 +41,12 @@ copy of the OISCT 2025 site and was then redesigned.
    schedule, the caps, the teams, `js/core.js`, `js/standings.js` or
    `js/live.js`: it loads those files from this site.
 6. If you change how something works, update this file in the same publish.
+7. **After changing any file in `css/`, `js/` or `data/`, raise the `?v=`
+   version on every stylesheet and script link in `index.html`** (one new
+   value for all of them, for example `?v=20261221-1`). GitHub Pages lets
+   browsers keep files for 10 minutes, and an ordinary reload reuses them,
+   so without a new version visitors can keep seeing the old files for a
+   while (owner's report, 20 Dec 2026).
 
 ## How to publish a change (Claude artifact tools)
 
