@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+  PRAMUKH CUP 2026 ADMIN - read README.md in this artifact's files first.
+  The organisers' match day page, kept apart from the public site. It shows
+  the public site in "What visitors see", and the site does the saving
+  (js/bridge.js). The page itself is drawn by js/admin.js.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Pramukh Cup Admin</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="claude:search" content="Private match day page for the Pramukh Cup 2026 organisers: after a PIN, move matches from Upcoming to Live to Past, enter scores, results and CricHeroes links, set the final's teams and the Orange and Purple Cap leaders, with the public site shown beside it as visitors see it.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="favicon.ico">
+    <link rel="preload" href="fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/site.css">
+  </head>
+
+  <body class="admin-site">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ===================== Top bar ===================== -->
+    <header class="site-header">
+      <div class="site-header__inner">
+        <span class="brand">
+          <img src="img/logo.png" alt="" width="819" height="779">
+          <span class="brand__name">Pramukh Cup</span>
+          <span class="brand__tag">Admin</span>
+        </span>
+      </div>
+    </header>
+
+    <div class="admin-layout">
+      <!-- ===================== The admin page (drawn by js/admin.js) ===================== -->
+      <main id="main" tabindex="-1">
+        <noscript><p class="notice">This page needs JavaScript switched on.</p></noscript>
+      </main>
+
+      <!-- ===================== What visitors see =====================
+           The public site, live (js/bridge.js). It also does the saving, so it
+           stays in the page: a sheet from the bottom on phones, a column on
+           wide screens. -->
+      <aside class="preview" id="preview" aria-labelledby="preview-title">
+        <button type="button" class="preview__handle" id="preview-toggle" aria-expanded="false" aria-controls="preview-body">
+          <span class="admin-sync__dot preview__dot" id="preview-dot" aria-hidden="true"></span>
+          <span class="preview__title" id="preview-title">What visitors see</span>
+          <svg class="preview__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14.5 6-6 6 6"></path></svg>
+        </button>
+        <div class="preview__body" id="preview-body">
+          <div class="preview__site" id="site" title="Pramukh Cup 2026">
+            <p class="preview__fallback">The site shows here on claude.ai. <a href="https://claude.ai/artifact/XzcMhhhRN6vD6k54WXMzLx" target="_blank" rel="noopener">Open the site</a></p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Content (this artifact's copy; the site's own data replaces it once
+         the site answers), helpers, the link to the site, the page, start. -->
+    <script src="data/tournament.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/bridge.js"></script>
+    <script src="js/standings.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
