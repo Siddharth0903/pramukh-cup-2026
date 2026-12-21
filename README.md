@@ -467,7 +467,10 @@ Asked for by the owner: **professional and modest**, not flashy.
   (Sarvasva), Ritesh Dalwadi (BE Sevaks), Nehanshu Nai (Samp Spartans) and
   Keval Patel (Sahajanandi Team), and added Harsh Patel to Samp Spartans
   in Nehanshu Nai's place. Keshav Warriors and Pramukh Warriors also list
-  a "Harsh Patel": on Heroes, the team tells them apart.
+  a "Harsh Patel": on Heroes, the team tells them apart. Later on 21 Dec
+  the owner sent Tapo Murti Central's (Brampton Central) full list: Vivek
+  Thakkar is off, Saumya Soni and Sagar Kakadiya are on, and the squad is
+  now in the owner's order.
 - The Rules page (off for now) still has OISCT 2025's wording, which
   describes 8-a-side indoor play ("maximum of 8 players",
   the Impact Player rule for 8 v 9, "7 wickets (8 batsmen)"), but the

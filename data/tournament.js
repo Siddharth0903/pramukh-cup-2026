@@ -106,9 +106,9 @@ window.CUP_DATA = {
     {
       teamName: "Tapo Murti Central", zone: "Brampton Central", group: "A",
       captainName: "Utkarsh Patel", jerseyColor: "#a3192f", wallpaper: "", profileImage: "",
-      players: ["Utkarsh Patel", "Pankaj Modha", "Jainish Patel", "Nishant Patel",
+      players: ["Utkarsh Patel", "Saumya Soni", "Pankaj Modha", "Nishant Patel",
                 "Chirag Patel", "Umesh Darji", "Sandip Patel", "Kashyap Brahmbhatt",
-                "Vivek Thakkar", "Saurabh Patel"],
+                "Saurabh Patel", "Sagar Kakadiya", "Jainish Patel"],
     },
     {
       teamName: "Keshav Warriors", zone: "Scarborough", group: "A",
