@@ -194,10 +194,9 @@ go in through the admin page instead (see "Match day updates").
   colour. The captain's entry in `players` points to the same photo, so their
   card on the team page and in the pop-up's squad matches. Heroes keeps the
   lettered circle beside each player (`Cup.badge(team, true)`), because a
-  captain's face there would read as that player's photo. Tapo Murti Central
-  has no photo yet (captain Utkarsh Patel) and keeps its circle: add
-  `img/captains/tapo-murti-central.jpg` and set both fields to show it. A
-  photo that fails to load falls back to the circle.
+  captain's face there would read as that player's photo. All ten teams
+  have one; Tapo Murti Central's (Utkarsh Patel) came last, on 21 Dec 2026.
+  A photo that fails to load falls back to the circle.
 - **Team wallpapers**: set `wallpaper` on the team to an image added to the
   site (for example `img/teams/pragji-veers.jpg`, 3:1, about 1500 x 500) or a
   full https link. Empty means the cinematic title card: the group and the
