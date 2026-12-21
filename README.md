@@ -166,8 +166,8 @@ go in through the admin page instead (see "Match day updates").
   "Yash Brahmbhatt" (Keshav Kings) was dropped, and Keshav Kings' captain
   (signed up as "Tarangkumar Patel") is listed as "Tarang Patel", as in
   `captainName`. The captain of Pragji Veers is spelt "Rajiv Tarsarya", as
-  on the sheet (it was "Tarsanya" from the schedule PDF). Squads have 11 to
-  14 players; the team page no longer shows a squad count (owner's request,
+  on the sheet (it was "Tarsanya" from the schedule PDF). Squads have 10 to
+  12 players; the team page no longer shows a squad count (owner's request,
   Dec 2026). The old `squadNote` is gone.
 - **Player pictures**: a photo if set. Otherwise a cartoon cricketer whose
   jersey is the team's `jerseyColor` (the colour of its banner). Every team
@@ -463,7 +463,11 @@ Asked for by the owner: **professional and modest**, not flashy.
   and Rakesh Vyas (Tapo Murti Central), Biren Patel and Rahil Kanani
   (Keshav Kings), Amrish Kotecha and Gyan (Samp Spartans), Jenish Vekariya
   (Pramukh Warriors), and Moksh Beldar, Jigs Patel and Raj Patel (Pragji
-  Veers).
+  Veers). On 21 Dec 2026 the owner took 4 more off: Dhruv Chetan Soni
+  (Sarvasva), Ritesh Dalwadi (BE Sevaks), Nehanshu Nai (Samp Spartans) and
+  Keval Patel (Sahajanandi Team), and added Harsh Patel to Samp Spartans
+  in Nehanshu Nai's place. Keshav Warriors and Pramukh Warriors also list
+  a "Harsh Patel": on Heroes, the team tells them apart.
 - The Rules page (off for now) still has OISCT 2025's wording, which
   describes 8-a-side indoor play ("maximum of 8 players",
   the Impact Player rule for 8 v 9, "7 wickets (8 batsmen)"), but the
