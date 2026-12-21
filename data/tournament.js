@@ -122,7 +122,7 @@ window.CUP_DATA = {
       captainName: "Harshil Bhatt", jerseyColor: "#5a2d8c", wallpaper: "", profileImage: "img/captains/sarvasva.jpg",
       players: [{ name: "Harshil Bhatt", photo: "img/captains/sarvasva.jpg" }, "Vraj Patel", "Kishan Thakkar", "Yogesh Patel",
                 "Bhavesh Patel", "Bhavik Patel", "Kishan Desai", "Bankim Modi",
-                "Dweep Dave", "Ankit Lakhani", "Dhruv Chetan Soni"],
+                "Dweep Dave", "Ankit Lakhani"],
     },
     {
       teamName: "Keshav Kings", zone: "Etobicoke 2", group: "A",
@@ -136,7 +136,7 @@ window.CUP_DATA = {
     {
       teamName: "BE Sevaks", zone: "Brampton East 2", group: "B",
       captainName: "Pradeep Moradiya", jerseyColor: "#b8461b", wallpaper: "", profileImage: "img/captains/be-sevaks.jpg",
-      players: [{ name: "Pradeep Moradiya", photo: "img/captains/be-sevaks.jpg" }, "Vijay Patel", "Sharad", "Ritesh Dalwadi",
+      players: [{ name: "Pradeep Moradiya", photo: "img/captains/be-sevaks.jpg" }, "Vijay Patel", "Sharad",
                 "Yogesh Patel", "Prakash Patel", "Mayur Patel", "Gautam Amin",
                 "Rakesh Soni", "Hitesh Brahmbhatt", "Jay Vijay Patel"],
     },
@@ -144,7 +144,7 @@ window.CUP_DATA = {
       teamName: "Samp Spartans", zone: "Brampton West", group: "B",
       captainName: "Het Surani", jerseyColor: "#0f6e7e", wallpaper: "", profileImage: "img/captains/samp-spartans.jpg",
       players: [{ name: "Het Surani", photo: "img/captains/samp-spartans.jpg" }, "Rohan Patel", "Darshnik Patel", "Niraj Patel",
-                "Paras Patel", "Nehanshu Nai", "Piyush Patel", "Chirag",
+                "Paras Patel", "Harsh Patel", "Piyush Patel", "Chirag",
                 "Kaushal", "Ravin Inamdar", "Ruddresh Patel"],
     },
     {
@@ -166,7 +166,7 @@ window.CUP_DATA = {
       captainName: "Hari Lakhani", jerseyColor: "#2251b8", wallpaper: "", profileImage: "img/captains/sahajanandi-team.jpg",
       players: [{ name: "Hari Lakhani", photo: "img/captains/sahajanandi-team.jpg" }, "Jay Parekh", "Yogesh Jodhani", "Divyesh Parekh",
                 "Bakul Parekh", "Kunal Dhakan", "Chetan Soni", "Manav Parekh",
-                "Ved", "Yash Khandla", "Parth Patel", "Keval Patel",
+                "Ved", "Yash Khandla", "Parth Patel",
                 "Ruchir"],
     },
   ],
