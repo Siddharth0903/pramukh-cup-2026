@@ -456,7 +456,7 @@ Asked for by the owner: **professional and modest**, not flashy.
 ## Known gaps
 
 - Squads: a few players signed up with a first name only (for example
-  "Sharad", "Gunjan", "Ved"), and Pramukh Warriors lists both
+  "Sharad", "Gunjan", "Anuj"), and Pramukh Warriors lists both
   "Patel Harsh" and "Harsh Patel", which may be the same player. Kept as
   signed up until the organisers say otherwise. On 20 Dec 2026 the owner
   took 12 players off the squads: Dev and Vishal (BE Sevaks), Dilip Nandha
@@ -470,7 +470,10 @@ Asked for by the owner: **professional and modest**, not flashy.
   a "Harsh Patel": on Heroes, the team tells them apart. Later on 21 Dec
   the owner sent Tapo Murti Central's (Brampton Central) full list: Vivek
   Thakkar is off, Saumya Soni and Sagar Kakadiya are on, and the squad is
-  now in the owner's order.
+  now in the owner's order. Then Sahajanandi Team's: Ruchir is off and
+  "Ved" is now "Ved Patel". That list gave Yash, Parth and Manav by first
+  name only, so the surnames they signed up with stay (Yash Khandla, Parth
+  Patel, Manav Parekh). Squads follow the owner's order, captain first.
 - The Rules page (off for now) still has OISCT 2025's wording, which
   describes 8-a-side indoor play ("maximum of 8 players",
   the Impact Player rule for 8 v 9, "7 wickets (8 batsmen)"), but the

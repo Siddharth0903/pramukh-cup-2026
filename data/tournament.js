@@ -164,10 +164,9 @@ window.CUP_DATA = {
     {
       teamName: "Sahajanandi Team", zone: "Etobicoke 3", group: "B",
       captainName: "Hari Lakhani", jerseyColor: "#2251b8", wallpaper: "", profileImage: "img/captains/sahajanandi-team.jpg",
-      players: [{ name: "Hari Lakhani", photo: "img/captains/sahajanandi-team.jpg" }, "Jay Parekh", "Yogesh Jodhani", "Divyesh Parekh",
-                "Bakul Parekh", "Kunal Dhakan", "Chetan Soni", "Manav Parekh",
-                "Ved", "Yash Khandla", "Parth Patel",
-                "Ruchir"],
+      players: [{ name: "Hari Lakhani", photo: "img/captains/sahajanandi-team.jpg" }, "Yogesh Jodhani", "Kunal Dhakan", "Ved Patel",
+                "Yash Khandla", "Parth Patel", "Divyesh Parekh", "Manav Parekh",
+                "Chetan Soni", "Bakul Parekh", "Jay Parekh"],
     },
   ],
 
