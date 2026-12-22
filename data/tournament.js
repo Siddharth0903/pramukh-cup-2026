@@ -136,7 +136,7 @@ window.CUP_DATA = {
     {
       teamName: "BE Sevaks", zone: "Brampton East 2", group: "B",
       captainName: "Pradeep Moradiya", jerseyColor: "#b8461b", wallpaper: "", profileImage: "img/captains/be-sevaks.jpg",
-      players: [{ name: "Pradeep Moradiya", photo: "img/captains/be-sevaks.jpg" }, "Vijay Patel", "Sharad",
+      players: [{ name: "Pradeep Moradiya", photo: "img/captains/be-sevaks.jpg" }, "Vijay Patel", "Sharad", "Ritesh Dalwadi",
                 "Yogesh Patel", "Prakash Patel", "Mayur Patel", "Gautam Amin",
                 "Rakesh Soni", "Hitesh Brahmbhatt", "Jay Vijay Patel"],
     },

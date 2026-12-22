@@ -473,6 +473,8 @@ Asked for by the owner: **professional and modest**, not flashy.
   "Ved" is now "Ved Patel". That list gave Yash, Parth and Manav by first
   name only, so the surnames they signed up with stay (Yash Khandla, Parth
   Patel, Manav Parekh). Squads follow the owner's order, captain first.
+  On 22 Dec 2026 the owner put Ritesh Dalwadi back on BE Sevaks, in his
+  old place.
 - The Rules page (off for now) still has OISCT 2025's wording, which
   describes 8-a-side indoor play ("maximum of 8 players",
   the Impact Player rule for 8 v 9, "7 wickets (8 batsmen)"), but the
