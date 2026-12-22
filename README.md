@@ -194,10 +194,9 @@ go in through the admin page instead (see "Match day updates").
   colour. The captain's entry in `players` points to the same photo, so their
   card on the team page and in the pop-up's squad matches. Heroes keeps the
   lettered circle beside each player (`Cup.badge(team, true)`), because a
-  captain's face there would read as that player's photo. Tapo Murti Central
-  has no photo yet (captain Utkarsh Patel) and keeps its circle: add
-  `img/captains/tapo-murti-central.jpg` and set both fields to show it. A
-  photo that fails to load falls back to the circle.
+  captain's face there would read as that player's photo. All ten teams
+  have one; Tapo Murti Central's (Utkarsh Patel) came last, on 21 Dec 2026.
+  A photo that fails to load falls back to the circle.
 - **Team wallpapers**: set `wallpaper` on the team to an image added to the
   site (for example `img/teams/pragji-veers.jpg`, 3:1, about 1500 x 500) or a
   full https link. Empty means the cinematic title card: the group and the
@@ -456,7 +455,7 @@ Asked for by the owner: **professional and modest**, not flashy.
 ## Known gaps
 
 - Squads: a few players signed up with a first name only (for example
-  "Sharad", "Gunjan", "Ved"), and Pramukh Warriors lists both
+  "Sharad", "Gunjan", "Anuj"), and Pramukh Warriors lists both
   "Patel Harsh" and "Harsh Patel", which may be the same player. Kept as
   signed up until the organisers say otherwise. On 20 Dec 2026 the owner
   took 12 players off the squads: Dev and Vishal (BE Sevaks), Dilip Nandha
@@ -467,7 +466,15 @@ Asked for by the owner: **professional and modest**, not flashy.
   (Sarvasva), Ritesh Dalwadi (BE Sevaks), Nehanshu Nai (Samp Spartans) and
   Keval Patel (Sahajanandi Team), and added Harsh Patel to Samp Spartans
   in Nehanshu Nai's place. Keshav Warriors and Pramukh Warriors also list
-  a "Harsh Patel": on Heroes, the team tells them apart.
+  a "Harsh Patel": on Heroes, the team tells them apart. Later on 21 Dec
+  the owner sent Tapo Murti Central's (Brampton Central) full list: Vivek
+  Thakkar is off, Saumya Soni and Sagar Kakadiya are on, and the squad is
+  now in the owner's order. Then Sahajanandi Team's: Ruchir is off and
+  "Ved" is now "Ved Patel". That list gave Yash, Parth and Manav by first
+  name only, so the surnames they signed up with stay (Yash Khandla, Parth
+  Patel, Manav Parekh). Squads follow the owner's order, captain first.
+  On 22 Dec 2026 the owner put Ritesh Dalwadi back on BE Sevaks, in his
+  old place.
 - The Rules page (off for now) still has OISCT 2025's wording, which
   describes 8-a-side indoor play ("maximum of 8 players",
   the Impact Player rule for 8 v 9, "7 wickets (8 batsmen)"), but the

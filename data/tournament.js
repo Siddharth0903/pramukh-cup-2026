@@ -105,10 +105,10 @@ window.CUP_DATA = {
     },
     {
       teamName: "Tapo Murti Central", zone: "Brampton Central", group: "A",
-      captainName: "Utkarsh Patel", jerseyColor: "#a3192f", wallpaper: "", profileImage: "",
-      players: ["Utkarsh Patel", "Pankaj Modha", "Jainish Patel", "Nishant Patel",
+      captainName: "Utkarsh Patel", jerseyColor: "#a3192f", wallpaper: "", profileImage: "img/captains/tapo-murti-central.jpg",
+      players: [{ name: "Utkarsh Patel", photo: "img/captains/tapo-murti-central.jpg" }, "Saumya Soni", "Pankaj Modha", "Nishant Patel",
                 "Chirag Patel", "Umesh Darji", "Sandip Patel", "Kashyap Brahmbhatt",
-                "Vivek Thakkar", "Saurabh Patel"],
+                "Saurabh Patel", "Sagar Kakadiya", "Jainish Patel"],
     },
     {
       teamName: "Keshav Warriors", zone: "Scarborough", group: "A",
@@ -136,7 +136,7 @@ window.CUP_DATA = {
     {
       teamName: "BE Sevaks", zone: "Brampton East 2", group: "B",
       captainName: "Pradeep Moradiya", jerseyColor: "#b8461b", wallpaper: "", profileImage: "img/captains/be-sevaks.jpg",
-      players: [{ name: "Pradeep Moradiya", photo: "img/captains/be-sevaks.jpg" }, "Vijay Patel", "Sharad",
+      players: [{ name: "Pradeep Moradiya", photo: "img/captains/be-sevaks.jpg" }, "Vijay Patel", "Sharad", "Ritesh Dalwadi",
                 "Yogesh Patel", "Prakash Patel", "Mayur Patel", "Gautam Amin",
                 "Rakesh Soni", "Hitesh Brahmbhatt", "Jay Vijay Patel"],
     },
@@ -164,10 +164,9 @@ window.CUP_DATA = {
     {
       teamName: "Sahajanandi Team", zone: "Etobicoke 3", group: "B",
       captainName: "Hari Lakhani", jerseyColor: "#2251b8", wallpaper: "", profileImage: "img/captains/sahajanandi-team.jpg",
-      players: [{ name: "Hari Lakhani", photo: "img/captains/sahajanandi-team.jpg" }, "Jay Parekh", "Yogesh Jodhani", "Divyesh Parekh",
-                "Bakul Parekh", "Kunal Dhakan", "Chetan Soni", "Manav Parekh",
-                "Ved", "Yash Khandla", "Parth Patel",
-                "Ruchir"],
+      players: [{ name: "Hari Lakhani", photo: "img/captains/sahajanandi-team.jpg" }, "Yogesh Jodhani", "Kunal Dhakan", "Ved Patel",
+                "Yash Khandla", "Parth Patel", "Divyesh Parekh", "Manav Parekh",
+                "Chetan Soni", "Bakul Parekh", "Jay Parekh"],
     },
   ],
 
