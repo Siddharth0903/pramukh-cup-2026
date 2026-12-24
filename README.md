@@ -166,7 +166,7 @@ go in through the admin page instead (see "Match day updates").
   "Yash Brahmbhatt" (Keshav Kings) was dropped, and Keshav Kings' captain
   (signed up as "Tarangkumar Patel") is listed as "Tarang Patel", as in
   `captainName`. The captain of Pragji Veers is spelt "Rajiv Tarsarya", as
-  on the sheet (it was "Tarsanya" from the schedule PDF). Squads have 10 to
+  on the sheet (it was "Tarsanya" from the schedule PDF). Squads have 11 to
   12 players; the team page no longer shows a squad count (owner's request,
   Dec 2026). The old `squadNote` is gone.
 - **Player pictures**: a photo if set. Otherwise a cartoon cricketer whose
@@ -474,7 +474,8 @@ Asked for by the owner: **professional and modest**, not flashy.
   name only, so the surnames they signed up with stay (Yash Khandla, Parth
   Patel, Manav Parekh). Squads follow the owner's order, captain first.
   On 22 Dec 2026 the owner put Ritesh Dalwadi back on BE Sevaks, in his
-  old place.
+  old place. Then Sarvasva's full list: Bhavesh Patel and Ankit Lakhani
+  are off; Jay Shah, Prit Patel and Ruchir Prajapati are on.
 - The Rules page (off for now) still has OISCT 2025's wording, which
   describes 8-a-side indoor play ("maximum of 8 players",
   the Impact Player rule for 8 v 9, "7 wickets (8 batsmen)"), but the

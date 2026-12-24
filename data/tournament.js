@@ -120,9 +120,9 @@ window.CUP_DATA = {
     {
       teamName: "Sarvasva", zone: "Miss / NY / Vaughan", group: "A",
       captainName: "Harshil Bhatt", jerseyColor: "#5a2d8c", wallpaper: "", profileImage: "img/captains/sarvasva.jpg",
-      players: [{ name: "Harshil Bhatt", photo: "img/captains/sarvasva.jpg" }, "Vraj Patel", "Kishan Thakkar", "Yogesh Patel",
-                "Bhavesh Patel", "Bhavik Patel", "Kishan Desai", "Bankim Modi",
-                "Dweep Dave", "Ankit Lakhani"],
+      players: [{ name: "Harshil Bhatt", photo: "img/captains/sarvasva.jpg" }, "Bankim Modi", "Bhavik Patel", "Dweep Dave",
+                "Jay Shah", "Kishan Desai", "Kishan Thakkar", "Prit Patel",
+                "Ruchir Prajapati", "Vraj Patel", "Yogesh Patel"],
     },
     {
       teamName: "Keshav Kings", zone: "Etobicoke 2", group: "A",
