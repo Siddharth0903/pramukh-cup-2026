@@ -976,8 +976,7 @@ main:focus-visible { outline: none; }
 
 .tile small { color: var(--muted); font-size: 0.6875rem; font-weight: 600; }
 
-.live-pill,
-.countdown__done {
+.live-pill {
   margin: 0;
   display: inline-flex;
   align-items: center;

@@ -393,7 +393,8 @@ Asked for by the owner: **professional and modest**, not flashy.
   outline (it replaces the still background other pages have; `.is-home`
   on `<html>`). Under the crest: a countdown
   to the first ball, worked out in Toronto time from `date` and `hours` in
-  `data/tournament.js` ("Live now" during the day, "Played on ..." after),
+  `data/tournament.js` ("Live now" during the day; once the day is over the box is
+  hidden, owner's request, Dec 2026),
   then the date and start time, then the venue and address as a link with a
   round navigation button beside it that opens directions in Google Maps.
   Tap the crest to toss it, drag it to tilt
