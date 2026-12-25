@@ -10,7 +10,8 @@
        data/tournament.js), then the date and start time, and the venue as a
        link (with a navigation arrow) that opens directions in Google Maps.
        During the day it
-       says "Live now"; afterwards, the day it was played.
+       says "Live now"; once the day is over the box is hidden (owner's
+       request, Dec 2026).
      - Tapping the background leaves a pitch mark that ripples out.
      - Scroll down (or tap the bouncing ball under the stage) for About the
        tournament, with the motto, and BAPS Charities. Each card rises in as
@@ -285,10 +286,10 @@
       var next = now < day.end ? "live" : "after";
       if (mode === next) return;
       mode = next;
-      box.innerHTML = next === "live"
-        ? '<p class="live-pill">Live now</p>'
-        : '<p class="countdown__done">Played on ' + esc(t.date) + "</p>";
       box.removeAttribute("aria-label");
+      // After the day: show nothing here (owner's request, Dec 2026).
+      box.hidden = next === "after";
+      box.innerHTML = next === "live" ? '<p class="live-pill">Live now</p>' : "";
     }
 
     update();
