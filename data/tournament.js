@@ -218,13 +218,19 @@ window.CUP_DATA = {
      ------------------------------------------------------------------------ */
   schedule: [
     { type: "event", title: "Opening ceremony", detail: "", matchDate: "Saturday, December 26", matchTime: "7:45 AM", status: "Upcoming" },
-    { series: "Match 1",  group: "A", team1: "Pragji Veers",       team2: "Tapo Murti Central", matchDate: "Saturday, December 26", matchTime: "8:00 AM",  location: "Earnscliff Recreation Centre", status: "Upcoming", score1: "", score2: "", result: "", cricheroes: "" },
-    { series: "Match 2",  group: "B", team1: "Samp Spartans",      team2: "Pramukh Warriors",   matchDate: "Saturday, December 26", matchTime: "9:15 AM",  location: "Earnscliff Recreation Centre", status: "Upcoming", score1: "", score2: "", result: "", cricheroes: "" },
+    { series: "Match 1",  group: "A", team1: "Pragji Veers",       team2: "Tapo Murti Central", matchDate: "Saturday, December 26", matchTime: "8:00 AM",  location: "Earnscliff Recreation Centre", status: "Upcoming", score1: "", score2: "", result: "", cricheroes: "",
+      // saved without overs: CricHeroes' table shows Pragji Veers chased in 5 overs
+      standingsFix: { saved: ["63/1", "60/7"], use: ["63/1 (5)", "60/7"] } },
+    { series: "Match 2",  group: "B", team1: "Samp Spartans",      team2: "Pramukh Warriors",   matchDate: "Saturday, December 26", matchTime: "9:15 AM",  location: "Earnscliff Recreation Centre", status: "Upcoming", score1: "", score2: "", result: "", cricheroes: "",
+      // won by 15 runs, as CricHeroes' table agrees, so one saved score is a run out (which one doesn't change the table)
+      standingsFix: { saved: ["112/7", "128/5"], use: ["112/7", "127/5"] } },
     { series: "Match 3",  group: "B", team1: "Mahant Mavericks",   team2: "BE Sevaks",          matchDate: "Saturday, December 26", matchTime: "10:30 AM", location: "Earnscliff Recreation Centre", status: "Upcoming", score1: "", score2: "", result: "", cricheroes: "" },
     { series: "Match 4",  group: "A", team1: "Keshav Warriors",    team2: "Pragji Veers",       matchDate: "Saturday, December 26", matchTime: "11:45 AM", location: "Earnscliff Recreation Centre", status: "Upcoming", score1: "", score2: "", result: "", cricheroes: "" },
     { series: "Match 5",  group: "A", team1: "Tapo Murti Central", team2: "Sarvasva",           matchDate: "Saturday, December 26", matchTime: "1:00 PM",  location: "Earnscliff Recreation Centre", status: "Upcoming", score1: "", score2: "", result: "", cricheroes: "" },
     { series: "Match 6",  group: "B", team1: "BE Sevaks",          team2: "Samp Spartans",      matchDate: "Saturday, December 26", matchTime: "2:15 PM",  location: "Earnscliff Recreation Centre", status: "Upcoming", score1: "", score2: "", result: "", cricheroes: "" },
-    { series: "Match 7",  group: "B", team1: "Sahajanandi Team",   team2: "Mahant Mavericks",   matchDate: "Saturday, December 26", matchTime: "3:30 PM",  location: "Earnscliff Recreation Centre", status: "Upcoming", score1: "", score2: "", result: "", cricheroes: "" },
+    { series: "Match 7",  group: "B", team1: "Sahajanandi Team",   team2: "Mahant Mavericks",   matchDate: "Saturday, December 26", matchTime: "3:30 PM",  location: "Earnscliff Recreation Centre", status: "Upcoming", score1: "", score2: "", result: "", cricheroes: "",
+      // saved without overs: CricHeroes' table shows Mahant Mavericks chased in 1.5 overs
+      standingsFix: { saved: ["24/10", "28/1"], use: ["24/10", "28/1 (1.5)"] } },
     { series: "Match 8",  group: "A", team1: "Keshav Warriors",    team2: "Keshav Kings",       matchDate: "Saturday, December 26", matchTime: "4:45 PM",  location: "Earnscliff Recreation Centre", status: "Upcoming", score1: "", score2: "", result: "", cricheroes: "" },
     { series: "Match 9",  group: "B", team1: "Pramukh Warriors",   team2: "Sahajanandi Team",   matchDate: "Saturday, December 26", matchTime: "6:00 PM",  location: "Earnscliff Recreation Centre", status: "Upcoming", score1: "", score2: "", result: "", cricheroes: "" },
     { series: "Match 10", group: "A", team1: "Sarvasva",           team2: "Keshav Kings",       matchDate: "Saturday, December 26", matchTime: "7:15 PM",  location: "Earnscliff Recreation Centre", status: "Upcoming", score1: "", score2: "", result: "", cricheroes: "" },
@@ -244,24 +250,23 @@ window.CUP_DATA = {
      above 0, the page shows these rows exactly as typed (and stops working
      the table out from the results). Set them back to 0 to undo that.
 
-     NOW TYPED (owner's request, 26 Dec 2026, about 4:47 PM): copied from
-     CricHeroes' points table, after 7 matches. CricHeroes names two teams
-     by zone there: "Brampton East 2" in Group A is Pragji Veers, and
-     "Etobicoke 2" in Group B is Pramukh Warriors (by group and results).
-     Update these after each match, or set every "match" back to 0 to go
-     back to working the table out from the results.
+     Owner's request (26 Dec 2026): the table must keep itself up to date,
+     so it's worked out from the results again. Three matches saved without
+     their overs carry a standingsFix (in the schedule above), worked out
+     from CricHeroes' table at 5:35 PM; with them the worked-out tables
+     matched CricHeroes' exactly.
      ------------------------------------------------------------------------ */
   standings: [
-    { teamName: "Sarvasva",           match: 1, won: 1, lost: 0, pts: 2, nrr: "+11.600" },
-    { teamName: "Keshav Warriors",    match: 1, won: 1, lost: 0, pts: 2, nrr: "+2.800" },
-    { teamName: "Pragji Veers",       match: 2, won: 1, lost: 1, pts: 2, nrr: "+0.833" },
+    { teamName: "Pragji Veers",       match: 0, won: 0, lost: 0, pts: 0, nrr: "0.000" },
+    { teamName: "Tapo Murti Central", match: 0, won: 0, lost: 0, pts: 0, nrr: "0.000" },
+    { teamName: "Keshav Warriors",    match: 0, won: 0, lost: 0, pts: 0, nrr: "0.000" },
+    { teamName: "Sarvasva",           match: 0, won: 0, lost: 0, pts: 0, nrr: "0.000" },
     { teamName: "Keshav Kings",       match: 0, won: 0, lost: 0, pts: 0, nrr: "0.000" },
-    { teamName: "Tapo Murti Central", match: 2, won: 0, lost: 2, pts: 0, nrr: "-9.933" },
-    { teamName: "Mahant Mavericks",   match: 2, won: 2, lost: 0, pts: 4, nrr: "+17.917" },
-    { teamName: "Pramukh Warriors",   match: 1, won: 1, lost: 0, pts: 2, nrr: "+1.500" },
-    { teamName: "BE Sevaks",          match: 2, won: 1, lost: 1, pts: 2, nrr: "-7.650" },
-    { teamName: "Samp Spartans",      match: 2, won: 0, lost: 2, pts: 0, nrr: "-1.500" },
-    { teamName: "Sahajanandi Team",   match: 1, won: 0, lost: 1, pts: 0, nrr: "-12.873" },
+    { teamName: "BE Sevaks",          match: 0, won: 0, lost: 0, pts: 0, nrr: "0.000" },
+    { teamName: "Samp Spartans",      match: 0, won: 0, lost: 0, pts: 0, nrr: "0.000" },
+    { teamName: "Mahant Mavericks",   match: 0, won: 0, lost: 0, pts: 0, nrr: "0.000" },
+    { teamName: "Pramukh Warriors",   match: 0, won: 0, lost: 0, pts: 0, nrr: "0.000" },
+    { teamName: "Sahajanandi Team",   match: 0, won: 0, lost: 0, pts: 0, nrr: "0.000" },
   ],
 
   /* ------------------------------------------------------------------------

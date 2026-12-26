@@ -221,11 +221,14 @@ go in through the admin page instead (see "Match day updates").
     The `standings` list in the data normally stays at 0. Typing numbers
     there (for example copied from CricHeroes' table) makes the page show
     them as typed instead, as soon as any team has `match` above 0; set them
-    back to 0 to go back to the worked-out tables. Typed now (owner's
-    request, 26 Dec 2026): CricHeroes' table after 7 matches, as the scores
-    saved before the admin page had overs boxes counted chases as the full
-    10 overs. These don't follow new results: type the next table in, or set
-    them back to 0 once the overs are filled in.
+    back to 0 to go back to the worked-out tables. The owner wants the
+    table to keep itself up to date (26 Dec 2026), so the rows stay at 0.
+    Matches 1, 2 and 7 were saved without their overs (or a run out), so
+    their schedule entries carry a `standingsFix`, worked out from
+    CricHeroes' own table. Each one is used only while the saved scores are
+    exactly the ones it was made for, so a score corrected on the admin page
+    takes over by itself. The admin page now asks for the overs of a side
+    that won by wickets.
     CricHeroes itself cannot be shown or read by the site: it has no public
     API, it refuses automated reads, browsers do not let one site read
     another, and Claude's preview blocks frames from other sites. A small
