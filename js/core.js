@@ -115,6 +115,33 @@
     return /^https:\/\/[^\s"'<>]+$/i.test(url) ? url : "";
   };
 
+  /* CricHeroes' short share links (chshare.link/..., what the app's Share
+     gives) open the CricHeroes app on an iPhone by themselves. Android
+     doesn't tie that address to the app (checked Dec 2026: cricheroes.com
+     and cricheroes.in are tied to it, chshare.link isn't), so a tap opened
+     the browser. On Android, a tap on one now asks for the CricHeroes app
+     and, if the app can't take it, opens the link in the browser as before
+     (owner's request, Dec 2026). Not inside other apps' built-in browsers. */
+  var CH_APP = "com.cricheroes.cricheroes.alpha"; // CricHeroes on Google Play
+
+  Cup.appLink = function (url) {
+    var ua = navigator.userAgent || "";
+    if (!/Android/i.test(ua) || /; wv\)/.test(ua)) return "";
+    var m = /^https:\/\/(chshare\.link\/[^\s#"'<>]+)$/i.exec(String(url || ""));
+    if (!m) return "";
+    return "intent://" + m[1] + "#Intent;scheme=https;package=" + CH_APP +
+      ";S.browser_fallback_url=" + encodeURIComponent(url) + ";end";
+  };
+
+  document.addEventListener("click", function (event) {
+    if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var a = event.target.closest ? event.target.closest('a[href^="https://chshare.link/"]') : null;
+    var app = a && Cup.appLink(a.href);
+    if (!app) return;
+    event.preventDefault();
+    window.location.href = app;
+  });
+
   /* ---------------------------- CricHeroes embeds ----------------------------
      tournament.cricheroesEmbed in data/tournament.js holds CricHeroes' embed
      pages (past, live, standings). They show in a frame on a normal web host.
