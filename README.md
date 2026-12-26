@@ -122,9 +122,9 @@ go in through the admin page instead (see "Match day updates").
   then. Use `"TBA"` for anything undecided. `status` is `"Upcoming"`
   (default), `"Live"` or `"Past"` and picks the tab the match sits under.
   `score1` / `score2` (e.g. `"142/6 (20)"`) and `result` show on Live and Past.
-  `cricheroes` is the match's full `https://cricheroes.com/...` address,
-  never the app's `chshare.link` share link (see "CricHeroes integration"
-  under Known gaps). Within a tab, matches
+  `cricheroes` is the match's CricHeroes address: the full
+  `https://cricheroes.com/...` one, or the app's `https://chshare.link/...`
+  share link (see "CricHeroes integration" under Known gaps). Within a tab, matches
   group under a heading per `matchDate`, and the date filter appears once that
   tab has more than one date. Past lists the latest result first. The page
   opens on Live when a match is live, otherwise on Upcoming. The group
@@ -509,15 +509,22 @@ Asked for by the owner: **professional and modest**, not flashy.
     a frame shows an error, set it to `""` or ask CricHeroes for embed codes.
   - Single-match scorecards cannot be embedded; Past and Live score cards
     link to them instead (each match's `cricheroes` link).
-  - Share links redirect phones away from the web page (checked 19 Dec
-    2026). The app's Share button gives `https://chshare.link/...` links.
-    Their page sends desktops to the cricheroes.com address it wraps, but
-    sends Android phones to the CricHeroes app or, without the app, the Play
-    Store, and iPhones to the App Store or a "Download app" page. The site
-    cannot unwrap them in the browser (chshare.link does not allow other
-    sites to read it), so the data must hold the full cricheroes.com
-    address, which opens the web page on any phone. Claude can resolve a
-    share link: the full address is in the page's `__NEXT_DATA__`
+  - Share links (checked 19 and 26 Dec 2026). The app's Share button gives
+    `https://chshare.link/...` links (the admin page takes the whole share
+    message and keeps the link). Their page sends desktops to the
+    cricheroes.in address it wraps; on phones it tries the app, then the
+    store. iPhones open chshare.link links in the CricHeroes app by
+    themselves. Android doesn't: Google's App Links check shows
+    cricheroes.com and cricheroes.in tied to the app
+    (`com.cricheroes.cricheroes.alpha`) but not chshare.link, so a tap
+    opened the browser. On Android, `js/core.js` (`Cup.appLink`) turns a tap
+    on a chshare.link link into a request for the CricHeroes app, with the
+    link itself as the fallback, so it opens in the browser as before if
+    the app can't take it (owner's request, 26 Dec 2026). Not tested on a
+    real Android phone from here; the full cricheroes.com or cricheroes.in
+    address always opens the app. The site cannot unwrap a share link in
+    the browser (chshare.link does not allow other sites to read it).
+    Claude can: the full address is in the page's `__NEXT_DATA__`
     (`link_data.url`).
   - The frames never show inside the Claude artifact preview, which blocks
     frames from other sites. The site is not on a normal web host yet.

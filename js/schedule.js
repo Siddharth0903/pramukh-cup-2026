@@ -658,9 +658,9 @@
         return (Cup.data.tournament || {}).cricheroes;
       }
 
-      function showToast() {
+      function showToast(inApp) {
         if (!toast) return;
-        toast.querySelector(".out-toast__text").textContent = "Opening CricHeroes in a new tab";
+        toast.querySelector(".out-toast__text").textContent = inApp ? "Opening the CricHeroes app" : "Opening CricHeroes in a new tab";
         toast.classList.add("is-on");
         clearTimeout(toastTimer);
         toastTimer = setTimeout(function () { toast.classList.remove("is-on"); }, 2600);
@@ -718,7 +718,8 @@
       wire(results);
       panel.addEventListener("pointerdown", ripple);
       panel.addEventListener("click", function (event) {
-        if (event.target.closest("[data-out]")) showToast();
+        var out = event.target.closest("[data-out]");
+        if (out) showToast(!!Cup.appLink(out.href));
       });
       selectTab(tab);
     },
