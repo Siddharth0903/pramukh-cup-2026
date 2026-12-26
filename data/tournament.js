@@ -243,18 +243,25 @@ window.CUP_DATA = {
      copied by hand from CricHeroes instead: once any team below has "match"
      above 0, the page shows these rows exactly as typed (and stops working
      the table out from the results). Set them back to 0 to undo that.
+
+     NOW TYPED (owner's request, 26 Dec 2026, about 4:47 PM): copied from
+     CricHeroes' points table, after 7 matches. CricHeroes names two teams
+     by zone there: "Brampton East 2" in Group A is Pragji Veers, and
+     "Etobicoke 2" in Group B is Pramukh Warriors (by group and results).
+     Update these after each match, or set every "match" back to 0 to go
+     back to working the table out from the results.
      ------------------------------------------------------------------------ */
   standings: [
-    { teamName: "Pragji Veers",       match: 0, won: 0, lost: 0, pts: 0, nrr: "0.000" },
-    { teamName: "Tapo Murti Central", match: 0, won: 0, lost: 0, pts: 0, nrr: "0.000" },
-    { teamName: "Keshav Warriors",    match: 0, won: 0, lost: 0, pts: 0, nrr: "0.000" },
-    { teamName: "Sarvasva",           match: 0, won: 0, lost: 0, pts: 0, nrr: "0.000" },
+    { teamName: "Sarvasva",           match: 1, won: 1, lost: 0, pts: 2, nrr: "+11.600" },
+    { teamName: "Keshav Warriors",    match: 1, won: 1, lost: 0, pts: 2, nrr: "+2.800" },
+    { teamName: "Pragji Veers",       match: 2, won: 1, lost: 1, pts: 2, nrr: "+0.833" },
     { teamName: "Keshav Kings",       match: 0, won: 0, lost: 0, pts: 0, nrr: "0.000" },
-    { teamName: "BE Sevaks",          match: 0, won: 0, lost: 0, pts: 0, nrr: "0.000" },
-    { teamName: "Samp Spartans",      match: 0, won: 0, lost: 0, pts: 0, nrr: "0.000" },
-    { teamName: "Mahant Mavericks",   match: 0, won: 0, lost: 0, pts: 0, nrr: "0.000" },
-    { teamName: "Pramukh Warriors",   match: 0, won: 0, lost: 0, pts: 0, nrr: "0.000" },
-    { teamName: "Sahajanandi Team",   match: 0, won: 0, lost: 0, pts: 0, nrr: "0.000" },
+    { teamName: "Tapo Murti Central", match: 2, won: 0, lost: 2, pts: 0, nrr: "-9.933" },
+    { teamName: "Mahant Mavericks",   match: 2, won: 2, lost: 0, pts: 4, nrr: "+17.917" },
+    { teamName: "Pramukh Warriors",   match: 1, won: 1, lost: 0, pts: 2, nrr: "+1.500" },
+    { teamName: "BE Sevaks",          match: 2, won: 1, lost: 1, pts: 2, nrr: "-7.650" },
+    { teamName: "Samp Spartans",      match: 2, won: 0, lost: 2, pts: 0, nrr: "-1.500" },
+    { teamName: "Sahajanandi Team",   match: 1, won: 0, lost: 1, pts: 0, nrr: "-12.873" },
   ],
 
   /* ------------------------------------------------------------------------
