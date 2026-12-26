@@ -218,10 +218,14 @@ go in through the admin page instead (see "Match day updates").
     team in that group has played, and each team's results so far as small
     W / L / T / N dots under its name. The table headers and numbers are
     centred, so "Pos" and "Team" read as two words (owner's request).
-    The `standings` list in the data stays at 0. Typing numbers there (for
-    example copied from CricHeroes' table) makes the page show them as
-    typed instead, as soon as any team has `match` above 0; set them back
-    to 0 to go back to the worked-out tables.
+    The `standings` list in the data normally stays at 0. Typing numbers
+    there (for example copied from CricHeroes' table) makes the page show
+    them as typed instead, as soon as any team has `match` above 0; set them
+    back to 0 to go back to the worked-out tables. Typed now (owner's
+    request, 26 Dec 2026): CricHeroes' table after 7 matches, as the scores
+    saved before the admin page had overs boxes counted chases as the full
+    10 overs. These don't follow new results: type the next table in, or set
+    them back to 0 once the overs are filled in.
     CricHeroes itself cannot be shown or read by the site: it has no public
     API, it refuses automated reads, browsers do not let one site read
     another, and Claude's preview blocks frames from other sites. A small
