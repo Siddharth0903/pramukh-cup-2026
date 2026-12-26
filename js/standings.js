@@ -73,6 +73,17 @@
   }
 
   /* Rows worked out from the Past group matches in the schedule. */
+  /* A match saved without its overs can carry a correction in the data
+     (standingsFix), worked out from CricHeroes' own table. It's used only
+     while the saved scores are still exactly the ones it was made for, so
+     scores corrected on the admin page take over by themselves. */
+  function scoresFor(match) {
+    var fix = match.standingsFix;
+    var same = function (x, y) { return String(x == null ? "" : x).trim() === String(y == null ? "" : y).trim(); };
+    if (fix && fix.saved && fix.use && same(match.score1, fix.saved[0]) && same(match.score2, fix.saved[1])) return fix.use;
+    return [match.score1, match.score2];
+  }
+
   function fromResults() {
     var t = Cup.data.tournament || {};
     var quota = num(t.oversPerSide, 10) * 6;
@@ -94,8 +105,9 @@
       // group matches only: both teams listed, in the match's group
       if (!one || !two || !match.group || team1.group !== match.group || team2.group !== match.group) return;
 
-      var a = has(match.score1) ? parseScore(match.score1) : null;
-      var b = has(match.score2) ? parseScore(match.score2) : null;
+      var scores = scoresFor(match);
+      var a = has(scores[0]) ? parseScore(scores[0]) : null;
+      var b = has(scores[1]) ? parseScore(scores[1]) : null;
       var won = outcome(match, a, b);
       if (!won) return; // not enough entered yet to count it
 
