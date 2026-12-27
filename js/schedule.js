@@ -70,12 +70,27 @@
     return items.filter(function (item) { return !isEvent(item.match); }).length;
   }
 
+  /* A team's name on two lines, split where the two come out most even
+     ("Tapo Murti" / "Central"). A one-word name keeps one line, set on the
+     lower line so the centre under it lines up with the other side's. */
+  function nameLines(name) {
+    var words = String(name == null ? "" : name).trim().split(/\s+/);
+    var cut = 0;
+    var best = Infinity;
+    for (var i = 1; i < words.length; i++) {
+      var longer = Math.max(words.slice(0, i).join(" ").length, words.slice(i).join(" ").length);
+      if (longer < best) { best = longer; cut = i; }
+    }
+    var lines = cut ? [words.slice(0, cut).join(" "), words.slice(cut).join(" ")] : [words.join(" ")];
+    return '<span class="team-lines">' + lines.map(function (line) { return "<span>" + esc(line) + "</span>"; }).join("") + "</span>";
+  }
+
   function teamCell(teamName, score) {
     var team = Cup.team(teamName);
     return (
       '<span class="fixture__team">' + Cup.badge(team) +
         '<span class="fixture__name">' +
-          "<span>" + esc(teamName) + "</span>" +
+          nameLines(teamName) +
           (team.zone ? '<span class="fixture__zone">' + esc(team.zone) + "</span>" : "") +
         "</span>" +
         (has(score) ? '<span class="fixture__score">' + esc(score) + "</span>" : "") +
@@ -216,7 +231,7 @@
       '<span class="rcard__side' + (win ? " is-win" : "") + '">' +
         Cup.badge(team) +
         '<span class="rcard__name">' +
-          "<span>" + esc(teamName) + "</span>" +
+          nameLines(teamName) +
           (team.zone ? '<span class="rcard__zone">' + esc(team.zone) + "</span>" : "") +
         "</span>" +
         runs +
@@ -278,6 +293,11 @@
           "</span>" +
           (result ? '<span class="rcard__result' + (has(match.result) ? "" : " is-quiet") + '">' + result + "</span>" : "") +
         "</button>" +
+        (isFinal(match) && win
+          ? '<button type="button" class="rcard__cheer" data-cheer>' + TROPHY +
+              "<span><b>Champions</b> " + esc(win) + "</span>" +
+            "</button>"
+          : "") +
         goButton(own || chLink(base, state), state, !!own) +
       "</li>"
     );
@@ -505,6 +525,196 @@
 
   Cup.fixtures = { list: list, open: open, wire: wire, status: status, isEvent: isEvent };
 
+  /* ---------------------------- the champions ----------------------------
+     Once the final has a winner, the Schedule page greets each visitor with
+     a pop-up and a burst of confetti, once per result (remembered in
+     localStorage). "Champions" on the final's card shows it again. Visitors
+     who ask for reduced motion get the pop-up without confetti. */
+
+  var TROPHY =
+    '<svg class="trophy" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4.5a4 4 0 0 1-8 0z"></path><path d="M8 6H5.5a3 3 0 0 0 3 3.2M16 6h2.5a3 3 0 0 1-3 3.2M12 12.5v3.5M8.5 20h7M9.5 16h5v4h-5z"></path></svg>';
+  var CHEER_KEY = "cup-champions-seen";
+  var CONFETTI = ["#04346c", "#d7263b", "#f2b632", "#6fa8ff", "#ffffff"];
+
+  /* The final, once it has a winner: { match, team }. */
+  function champion() {
+    var list = matches();
+    for (var i = list.length - 1; i >= 0; i--) {
+      var m = list[i];
+      if (isEvent(m) || !isFinal(m)) continue;
+      var team = status(m) === "past" ? winner(m) : "";
+      return team ? { match: m, team: team } : null;
+    }
+    return null;
+  }
+
+  function cheerDialog() {
+    var dialog = document.getElementById("cheer-dialog");
+    if (dialog) return dialog;
+    dialog = document.createElement("dialog");
+    dialog.className = "cheer-dialog";
+    dialog.id = "cheer-dialog";
+    dialog.setAttribute("aria-labelledby", "cheer-title");
+    document.body.appendChild(dialog);
+    Cup.wireDialog(dialog);
+    dialog.addEventListener("close", function () { stopConfetti(dialog); });
+    return dialog;
+  }
+
+  function scoreLine(teamName, score) {
+    if (!has(score)) return "";
+    var m = String(score).match(/^(.*?)\s*\(([^)]*)\)\s*$/);
+    var runs = m && m[1] ? m[1] : score;
+    var overs = m && m[1] ? m[2].trim() : "";
+    if (overs && !/ov/i.test(overs)) overs += " ov";
+    return (
+      '<li><span class="cheer__side">' + esc(teamName) + "</span>" +
+        "<b>" + esc(runs) + "</b>" + (overs ? "<small>" + esc(overs) + "</small>" : "<small></small>") +
+      "</li>"
+    );
+  }
+
+  /* "Keshav Warriors won by 55 runs" -> "Won the final by 55 runs". */
+  function finalLine(team, result) {
+    var lead = String(team).toLowerCase() + " won ";
+    var text = String(result).trim();
+    return text.toLowerCase().indexOf(lead) === 0 ? "Won the final " + text.slice(lead.length) : text + " in the final";
+  }
+
+  function cheer() {
+    var c = champion();
+    if (!c) return;
+    var match = c.match;
+    var team = Cup.team(c.team);
+    var dialog = cheerDialog();
+    var title = (Cup.data.tournament || {}).title || "Pramukh Cup";
+
+    dialog.innerHTML =
+      '<canvas class="cheer__confetti" aria-hidden="true"></canvas>' +
+      '<div class="cheer">' +
+        '<button type="button" class="cheer__close" data-close aria-label="Close">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>' +
+        "</button>" +
+        '<div class="cheer__band">' +
+          '<span class="cheer__cup">' + TROPHY + "</span>" +
+          '<p class="cheer__eyebrow">' + esc(title) + "</p>" +
+          '<h2 class="cheer__title" id="cheer-title">Champions</h2>' +
+        "</div>" +
+        '<div class="cheer__badge">' + Cup.badge(team) + "</div>" +
+        '<p class="cheer__team">' + esc(c.team) + "</p>" +
+        (team.zone ? '<p class="cheer__zone">' + esc(team.zone) + "</p>" : "") +
+        (has(match.result) ? '<p class="cheer__result">' + esc(finalLine(c.team, match.result)) + "</p>" : "") +
+        '<ul class="cheer__score">' + scoreLine(match.team1, match.score1) + scoreLine(match.team2, match.score2) + "</ul>" +
+        '<button type="button" class="cheer__go" data-close data-cheer-final>See the final</button>' +
+      "</div>";
+
+    Cup.openDialog(dialog);
+    var go = dialog.querySelector(".cheer__go");
+    if (go) go.focus();
+    if (!calm()) startConfetti(dialog);
+  }
+
+  /* Two bursts from the bottom corners, then the pieces flutter down. */
+  function startConfetti(dialog) {
+    var canvas = dialog.querySelector(".cheer__confetti");
+    var ctx = canvas && canvas.getContext && canvas.getContext("2d");
+    if (!ctx) return;
+    var ratio = Math.min(window.devicePixelRatio || 1, 2);
+    var w = canvas.clientWidth || window.innerWidth;
+    var h = canvas.clientHeight || window.innerHeight;
+    canvas.width = Math.round(w * ratio);
+    canvas.height = Math.round(h * ratio);
+    ctx.scale(ratio, ratio);
+
+    var pieces = [];
+    var count = w < 600 ? 70 : 110;
+    [[0, -1], [w, 1]].forEach(function (corner) {
+      for (var i = 0; i < count; i++) {
+        var angle = (Math.PI / 180) * (60 + Math.random() * 25); // up and inwards
+        var speed = (0.55 + Math.random() * 0.6) * Math.sqrt(h) * 1.15;
+        pieces.push({
+          x: corner[0],
+          y: h + 10,
+          vx: Math.cos(angle) * speed * -corner[1],
+          vy: -Math.sin(angle) * speed,
+          size: 5 + Math.random() * 6,
+          spin: Math.random() * Math.PI * 2,
+          turn: (Math.random() - 0.5) * 0.3,
+          flip: Math.random() * Math.PI * 2,
+          color: CONFETTI[Math.floor(Math.random() * CONFETTI.length)],
+          round: Math.random() < 0.25,
+        });
+      }
+    });
+
+    var start = 0;
+    var LIFE = 4200;
+    function frame(now) {
+      if (!start) start = now;
+      var t = now - start;
+      ctx.clearRect(0, 0, w, h);
+      var fade = t > LIFE - 900 ? Math.max(0, (LIFE - t) / 900) : 1;
+      ctx.globalAlpha = fade;
+      pieces.forEach(function (p) {
+        p.vy += 0.32;          // gravity
+        p.vx *= 0.985;         // air
+        p.vy = Math.min(p.vy * 0.99, 5.5);
+        p.x += p.vx + Math.sin(p.flip) * 0.6;
+        p.y += p.vy;
+        p.spin += p.turn;
+        p.flip += 0.12;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.spin);
+        ctx.scale(1, Math.cos(p.flip));
+        ctx.fillStyle = p.color;
+        if (p.round) {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size / 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+        }
+        ctx.restore();
+      });
+      if (t < LIFE && dialog.open) dialog._confetti = requestAnimationFrame(frame);
+      else stopConfetti(dialog);
+    }
+    stopConfetti(dialog);
+    dialog._confetti = requestAnimationFrame(frame);
+  }
+
+  function stopConfetti(dialog) {
+    if (dialog._confetti) cancelAnimationFrame(dialog._confetti);
+    dialog._confetti = 0;
+    var canvas = dialog.querySelector(".cheer__confetti");
+    if (canvas && canvas.getContext) {
+      var ctx = canvas.getContext("2d");
+      if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+
+  /* The first time a visitor sees the Schedule with a champion, once the
+     loading screen has gone and no other pop-up is open. */
+  function cheerOnce() {
+    var c = champion();
+    if (!c) return;
+    var key = c.team + "|" + (c.match.result || "");
+    try { if (localStorage.getItem(CHEER_KEY) === key) return; } catch (e) { /* private mode: show it */ }
+    Promise.resolve(Cup.ready).then(function () {
+      setTimeout(function () {
+        var other = document.getElementById("match-dialog");
+        var on = document.getElementById("schedule-panel");
+        var dialog = document.getElementById("cheer-dialog");
+        if (!on || (other && other.open) || (dialog && dialog.open)) return;
+        try { if (localStorage.getItem(CHEER_KEY) === key) return; localStorage.setItem(CHEER_KEY, key); } catch (e) {}
+        cheer();
+      }, 700);
+    });
+  }
+
+  Cup.cheer = { show: cheer, champion: champion };
+
   /* ------------------------------ the page ------------------------------ */
 
   function emptyText(tab, total) {
@@ -720,8 +930,18 @@
       panel.addEventListener("click", function (event) {
         var out = event.target.closest("[data-out]");
         if (out) showToast(!!Cup.appLink(out.href));
+        if (event.target.closest("[data-cheer]")) cheer();
       });
+      // "See the final" in the champions pop-up: the Past tab, at the final.
+      var dialog = cheerDialog();
+      dialog.onclick = function (event) {
+        if (!event.target.closest("[data-cheer-final]")) return;
+        if (tab !== "past") selectTab("past", false, true);
+        var card = results.querySelector(".rcard.is-final");
+        if (card) setTimeout(function () { card.scrollIntoView({ block: "center", behavior: calm() ? "auto" : "smooth" }); }, 60);
+      };
       selectTab(tab);
+      cheerOnce();
     },
   };
 })();
