@@ -358,7 +358,17 @@ Asked for by the owner: **professional and modest**, not flashy.
 - The Schedule tabs are a pill track; a navy pill slides to the open tab.
   Fixture rows and score cards put the two teams side by side with a small
   "v" between them (owner's request, Dec 2026); on phones each side shows
-  its badge over its name.
+  its badge over its name. Each team's name sits on two lines with its
+  centre (`zone`) below (owner's request, Dec 2026); a one-word name takes
+  the lower line so both centres line up.
+- Champions pop-up (owner's request, Dec 2026): once the final (`series`
+  "Final") is Past and its result names a winner ("<team> won ..."), the
+  Schedule page greets each visitor once with a "Champions" pop-up: the
+  winner's headshot, centre, result and both scores, with confetti from the
+  bottom corners. It is remembered per result in localStorage
+  (`cup-champions-seen`), so it comes back only if the result changes. A
+  gold "Champions" line on the final's score card shows it again. With
+  reduced motion the pop-up shows without confetti.
 - Five tabs, the same on desktop and phones: Home, Schedule, Teams,
   Standings, Heroes (owner's request, Dec 2026: Rules off, so no "More").
 - Past and Live motion: the CricHeroes card has a slowly turning ball seam
